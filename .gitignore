@@ -20,10 +20,9 @@ chat.db
 # Real stats and data files - only commit anonymized versions
 /stats.json
 /images.json
-src/data/stats.local.json
-src/data/images.local.json
-src/data/real_*.json
-src/data/months/*.json
+src/data/*.json
+!src/data/*.example.json
+src/data/*.local.json
 # stats.json and images.json in src/data are committed as anonymized templates
 !src/data/months/example*.json
 

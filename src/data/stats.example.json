@@ -1,0 +1,863 @@
+{
+  "first_messages": [
+    {
+      "sender": "Marcus",
+      "text": "Tget it and download it and get it to the point where you can play it but wait for me",
+      "date": "2025-04-08 01:24:30",
+      "spotify_url": null
+    },
+    {
+      "sender": "Marcus",
+      "text": "Hmake sure u set an alarm and stop playing early enough to get some sleep",
+      "date": "2025-04-08 05:36:13",
+      "spotify_url": null
+    },
+    {
+      "sender": "Marcus",
+      "text": "I don’t understand what’s going on there",
+      "date": "2025-04-08 06:16:12",
+      "spotify_url": null
+    },
+    {
+      "sender": "Eli",
+      "text": ")77 now they went down like 5 more dollars",
+      "date": "2025-04-08 17:29:04",
+      "spotify_url": null
+    },
+    {
+      "sender": "Marcus",
+      "text": "X$versionY$archiverT$topX$objects",
+      "date": "2025-04-08 22:08:10",
+      "spotify_url": null
+    },
+    {
+      "sender": "Eli",
+      "text": "JI was late to history because a foosball tournament went down at el Camino",
+      "date": "2025-04-08 22:35:15",
+      "spotify_url": null
+    },
+    {
+      "sender": "Eli",
+      "text": "Can you give me a ride back home from school of rock at 5",
+      "date": "2025-04-08 22:35:32",
+      "spotify_url": null
+    },
+    {
+      "sender": "Eli",
+      "text": "Because I don’t want to take the bus",
+      "date": "2025-04-08 23:37:53",
+      "spotify_url": null
+    },
+    {
+      "sender": "Eli",
+      "text": "Bus is coming soon I’ll just take the bus",
+      "date": "2025-04-09 01:00:50",
+      "spotify_url": null
+    },
+    {
+      "sender": "Eli",
+      "text": "can I get this mines almost out",
+      "date": "2025-04-09 07:21:34",
+      "spotify_url": null
+    },
+    {
+      "sender": "Eli",
+      "text": "Old Spice Cleansing Body Wash for Men, 24/7 Shower Fresh with Lasting Scent, Exfoliate & Moisture, Gentle on Skin, Vitamin B3, Volcano with Dark Cedar + Amber Scent, 30 oz",
+      "date": "2025-04-09 07:22:44",
+      "spotify_url": null
+    },
+    {
+      "sender": "Marcus",
+      "text": "OI’ll order it will you also find some not too expensive flip flops on amazon",
+      "date": "2025-04-09 15:03:50",
+      "spotify_url": null
+    }
+  ],
+  "emojis": {
+    "marcus": {
+      "total": 6,
+      "top_10": [
+        {
+          "emoji": "🫤",
+          "count": 1
+        },
+        {
+          "emoji": "😒",
+          "count": 1
+        },
+        {
+          "emoji": "😂",
+          "count": 1
+        },
+        {
+          "emoji": "😛",
+          "count": 1
+        },
+        {
+          "emoji": "🛒",
+          "count": 1
+        },
+        {
+          "emoji": "👍",
+          "count": 1
+        }
+      ]
+    },
+    "eli": {
+      "total": 0,
+      "top_10": []
+    }
+  },
+  "spotify": {
+    "total": 1,
+    "marcus_shared": 0,
+    "eli_shared": 1,
+    "links": [
+      {
+        "url": "https://open.spotify.com/track/7zAoVpCLJFsyRfCbGUIAFf?si=atfjlAFiQcihny7KR4SP7A",
+        "date": "2025-04-14 00:40:59",
+        "sender": "Eli"
+      }
+    ]
+  },
+  "voice_memos": {
+    "total": 0,
+    "marcus": 0,
+    "eli": 0
+  },
+  "words": {
+    "total_words": 2417,
+    "unique_words": 1146,
+    "top_20": [
+      {
+        "word": "going",
+        "count": 42
+      },
+      {
+        "word": "something",
+        "count": 24
+      },
+      {
+        "word": "home",
+        "count": 21
+      },
+      {
+        "word": "don",
+        "count": 19
+      },
+      {
+        "word": "too",
+        "count": 18
+      },
+      {
+        "word": "probably",
+        "count": 17
+      },
+      {
+        "word": "school",
+        "count": 15
+      },
+      {
+        "word": "coming",
+        "count": 15
+      },
+      {
+        "word": "sure",
+        "count": 14
+      },
+      {
+        "word": "gonna",
+        "count": 14
+      },
+      {
+        "word": "need",
+        "count": 14
+      },
+      {
+        "word": "versiony",
+        "count": 13
+      },
+      {
+        "word": "archivert",
+        "count": 13
+      },
+      {
+        "word": "topx",
+        "count": 13
+      },
+      {
+        "word": "objects",
+        "count": 13
+      },
+      {
+        "word": "house",
+        "count": 13
+      },
+      {
+        "word": "got",
+        "count": 12
+      },
+      {
+        "word": "didn",
+        "count": 12
+      },
+      {
+        "word": "here",
+        "count": 12
+      },
+      {
+        "word": "car",
+        "count": 12
+      }
+    ],
+    "marcus_top_30": [
+      {
+        "word": "going",
+        "count": 17
+      },
+      {
+        "word": "home",
+        "count": 14
+      },
+      {
+        "word": "too",
+        "count": 12
+      },
+      {
+        "word": "something",
+        "count": 12
+      },
+      {
+        "word": "need",
+        "count": 12
+      },
+      {
+        "word": "here",
+        "count": 10
+      },
+      {
+        "word": "coming",
+        "count": 9
+      },
+      {
+        "word": "sure",
+        "count": 8
+      },
+      {
+        "word": "game",
+        "count": 8
+      },
+      {
+        "word": "don",
+        "count": 7
+      },
+      {
+        "word": "versiony",
+        "count": 7
+      },
+      {
+        "word": "archivert",
+        "count": 7
+      },
+      {
+        "word": "topx",
+        "count": 7
+      },
+      {
+        "word": "objects",
+        "count": 7
+      },
+      {
+        "word": "might",
+        "count": 7
+      },
+      {
+        "word": "house",
+        "count": 7
+      },
+      {
+        "word": "school",
+        "count": 7
+      },
+      {
+        "word": "idk",
+        "count": 7
+      },
+      {
+        "word": "down",
+        "count": 7
+      },
+      {
+        "word": "stuff",
+        "count": 7
+      },
+      {
+        "word": "probably",
+        "count": 7
+      },
+      {
+        "word": "really",
+        "count": 7
+      },
+      {
+        "word": "very",
+        "count": 6
+      },
+      {
+        "word": "should",
+        "count": 6
+      },
+      {
+        "word": "before",
+        "count": 6
+      },
+      {
+        "word": "right",
+        "count": 6
+      },
+      {
+        "word": "today",
+        "count": 6
+      },
+      {
+        "word": "orange",
+        "count": 6
+      },
+      {
+        "word": "fine",
+        "count": 6
+      },
+      {
+        "word": "wait",
+        "count": 5
+      }
+    ],
+    "eli_top_30": [
+      {
+        "word": "going",
+        "count": 25
+      },
+      {
+        "word": "don",
+        "count": 12
+      },
+      {
+        "word": "something",
+        "count": 12
+      },
+      {
+        "word": "probably",
+        "count": 10
+      },
+      {
+        "word": "gonna",
+        "count": 9
+      },
+      {
+        "word": "car",
+        "count": 9
+      },
+      {
+        "word": "school",
+        "count": 8
+      },
+      {
+        "word": "alex",
+        "count": 8
+      },
+      {
+        "word": "didn",
+        "count": 8
+      },
+      {
+        "word": "home",
+        "count": 7
+      },
+      {
+        "word": "got",
+        "count": 7
+      },
+      {
+        "word": "tre",
+        "count": 7
+      },
+      {
+        "word": "leave",
+        "count": 7
+      },
+      {
+        "word": "amelia",
+        "count": 7
+      },
+      {
+        "word": "ride",
+        "count": 6
+      },
+      {
+        "word": "coming",
+        "count": 6
+      },
+      {
+        "word": "little",
+        "count": 6
+      },
+      {
+        "word": "sure",
+        "count": 6
+      },
+      {
+        "word": "house",
+        "count": 6
+      },
+      {
+        "word": "gas",
+        "count": 6
+      },
+      {
+        "word": "too",
+        "count": 6
+      },
+      {
+        "word": "versiony",
+        "count": 6
+      },
+      {
+        "word": "archivert",
+        "count": 6
+      },
+      {
+        "word": "topx",
+        "count": 6
+      },
+      {
+        "word": "objects",
+        "count": 6
+      },
+      {
+        "word": "more",
+        "count": 5
+      },
+      {
+        "word": "dollars",
+        "count": 5
+      },
+      {
+        "word": "soon",
+        "count": 5
+      },
+      {
+        "word": "dinner",
+        "count": 5
+      },
+      {
+        "word": "very",
+        "count": 5
+      }
+    ]
+  },
+  "poetry": {
+    "total_found": 0,
+    "poems": []
+  },
+  "patterns": {
+    "by_hour": [
+      {
+        "hour": 0,
+        "count": 145
+      },
+      {
+        "hour": 1,
+        "count": 107
+      },
+      {
+        "hour": 2,
+        "count": 143
+      },
+      {
+        "hour": 3,
+        "count": 54
+      },
+      {
+        "hour": 4,
+        "count": 83
+      },
+      {
+        "hour": 5,
+        "count": 91
+      },
+      {
+        "hour": 6,
+        "count": 14
+      },
+      {
+        "hour": 7,
+        "count": 13
+      },
+      {
+        "hour": 8,
+        "count": 1
+      },
+      {
+        "hour": 9,
+        "count": 0
+      },
+      {
+        "hour": 10,
+        "count": 0
+      },
+      {
+        "hour": 11,
+        "count": 0
+      },
+      {
+        "hour": 12,
+        "count": 0
+      },
+      {
+        "hour": 13,
+        "count": 0
+      },
+      {
+        "hour": 14,
+        "count": 0
+      },
+      {
+        "hour": 15,
+        "count": 21
+      },
+      {
+        "hour": 16,
+        "count": 91
+      },
+      {
+        "hour": 17,
+        "count": 39
+      },
+      {
+        "hour": 18,
+        "count": 64
+      },
+      {
+        "hour": 19,
+        "count": 61
+      },
+      {
+        "hour": 20,
+        "count": 69
+      },
+      {
+        "hour": 21,
+        "count": 85
+      },
+      {
+        "hour": 22,
+        "count": 79
+      },
+      {
+        "hour": 23,
+        "count": 81
+      }
+    ],
+    "by_day": [
+      {
+        "day": "Monday",
+        "count": 133
+      },
+      {
+        "day": "Tuesday",
+        "count": 259
+      },
+      {
+        "day": "Wednesday",
+        "count": 220
+      },
+      {
+        "day": "Thursday",
+        "count": 113
+      },
+      {
+        "day": "Friday",
+        "count": 99
+      },
+      {
+        "day": "Saturday",
+        "count": 266
+      },
+      {
+        "day": "Sunday",
+        "count": 151
+      }
+    ],
+    "longest_streak_days": 10,
+    "conversation_starters": {
+      "Marcus": 26,
+      "Eli": 19
+    },
+    "total_days_with_messages": 55,
+    "average_messages_per_day": 22.563636363636363
+  },
+  "milestones": {
+    "first_i_love_you": [],
+    "first_meeting": [
+      {
+        "date": "2025-10-28 01:25:49",
+        "sender": "Marcus",
+        "text": "Ddid you already head out? I’m on my way home. If so, see you soon."
+      },
+      {
+        "date": "2025-11-04 15:50:05",
+        "sender": "Marcus",
+        "text": "i see you have straight a’s right now, nice!"
+      }
+    ],
+    "trips": [
+      {
+        "date": "2025-09-27 00:18:49",
+        "sender": "Marcus",
+        "text": "sit’s an iPhone game which right now you can only play on my phone until i figure out how to get it in TestFlight"
+      },
+      {
+        "date": "2025-09-27 00:29:46",
+        "sender": "Marcus",
+        "text": "wyeah idk if it’ll be this wknd or not, he’s been traveling for about 2 weeks and may not be up to it but we can try"
+      }
+    ],
+    "anniversaries": [],
+    "other_firsts": [
+      {
+        "date": "2025-09-24 04:05:39",
+        "sender": "Eli",
+        "text": "and make more cheaper upgrades in between the 1 dollar ones and 300 dollar ones because it takes so long to get 300 bucks after the first row"
+      },
+      {
+        "date": "2025-10-08 21:08:12",
+        "sender": "Marcus",
+        "text": ":do you think you could learn to do the first one of these?"
+      },
+      {
+        "date": "2025-10-21 00:23:43",
+        "sender": "Marcus",
+        "text": "Mariners are at a pivotal playoff moment, just one win away from their very first World Series appearance, playing Game 7 of the ALCS on Monday night in Toronto."
+      }
+    ]
+  },
+  "response_times": {
+    "marcus_avg_minutes": 36.2,
+    "eli_avg_minutes": 37.7,
+    "marcus_median_minutes": 0.5,
+    "eli_median_minutes": 0.5,
+    "total_responses_marcus": 362,
+    "total_responses_eli": 367
+  },
+  "message_length": [
+    {
+      "month": "2025-04",
+      "label": "Apr 25",
+      "marcus": 65,
+      "eli": 53
+    },
+    {
+      "month": "2025-09",
+      "label": "Sep 25",
+      "marcus": 51,
+      "eli": 54
+    },
+    {
+      "month": "2025-10",
+      "label": "Oct 25",
+      "marcus": 83,
+      "eli": 70
+    },
+    {
+      "month": "2025-11",
+      "label": "Nov 25",
+      "marcus": 71,
+      "eli": 49
+    }
+  ],
+  "unique_words": {
+    "person1": [],
+    "person2": []
+  },
+  "greetings": {
+    "total": 0,
+    "by_month": [
+      {
+        "month": "2025-09",
+        "label": "Sep 25",
+        "count": 0
+      }
+    ]
+  },
+  "love_over_time": {
+    "total": 1,
+    "by_month": [
+      {
+        "month": "2025-09",
+        "label": "Sep 25",
+        "count": 1
+      }
+    ]
+  },
+  "late_night": {
+    "total": 228,
+    "by_hour": [
+      {
+        "hour": 23,
+        "count": 28
+      },
+      {
+        "hour": 0,
+        "count": 68
+      },
+      {
+        "hour": 1,
+        "count": 38
+      },
+      {
+        "hour": 2,
+        "count": 52
+      },
+      {
+        "hour": 3,
+        "count": 17
+      },
+      {
+        "hour": 4,
+        "count": 25
+      }
+    ],
+    "messages": [
+      {
+        "date": "2025-04-08 01:24:30",
+        "time": "01:24 AM",
+        "sender": "Marcus",
+        "text": "Tget it and download it and get it to the point where you can play it but wait for me"
+      },
+      {
+        "date": "2025-04-08 23:37:53",
+        "time": "11:37 PM",
+        "sender": "Eli",
+        "text": "Because I don’t want to take the bus"
+      },
+      {
+        "date": "2025-04-09 01:00:50",
+        "time": "01:00 AM",
+        "sender": "Eli",
+        "text": "Bus is coming soon I’ll just take the bus"
+      },
+      {
+        "date": "2025-04-10 01:05:54",
+        "time": "01:05 AM",
+        "sender": "Eli",
+        "text": "'Are you gonna make something for dinner"
+      },
+      {
+        "date": "2025-04-10 01:41:31",
+        "time": "01:41 AM",
+        "sender": "Marcus",
+        "text": "if you’re hungry, there’s mac & cheese taquitos sandwich making equipment, grilled cheese making equipment, quesadilla fixins"
+      },
+      {
+        "date": "2025-04-10 02:19:29",
+        "time": "02:19 AM",
+        "sender": "Eli",
+        "text": "\"There will be some if you want any"
+      },
+      {
+        "date": "2025-04-11 01:23:17",
+        "time": "01:23 AM",
+        "sender": "Eli",
+        "text": "Me and alex are going to the community center to meet Rowan"
+      },
+      {
+        "date": "2025-04-11 01:23:19",
+        "time": "01:23 AM",
+        "sender": "Eli",
+        "text": "I’m not gonna be there for very long"
+      },
+      {
+        "date": "2025-04-11 02:47:09",
+        "time": "02:47 AM",
+        "sender": "Eli",
+        "text": "Max got cyberpunk on the Apple TV"
+      },
+      {
+        "date": "2025-04-11 02:51:26",
+        "time": "02:51 AM",
+        "sender": "Eli",
+        "text": "Yeah Tre just knocked over maxes fan"
+      },
+      {
+        "date": "2025-04-11 23:46:05",
+        "time": "11:46 PM",
+        "sender": "Eli",
+        "text": "Alex is gonna come over after school"
+      },
+      {
+        "date": "2025-04-11 23:46:19",
+        "time": "11:46 PM",
+        "sender": "Marcus",
+        "text": "warn him tre is in a very wild mood"
+      },
+      {
+        "date": "2025-04-11 23:46:49",
+        "time": "11:46 PM",
+        "sender": "Marcus",
+        "text": "i was sitting in the chair in the backyard resting and he jumped up behind me, grabbed my hair with both paws and hung there and wouldn’t let go"
+      },
+      {
+        "date": "2025-04-12 03:07:35",
+        "time": "03:07 AM",
+        "sender": "Eli",
+        "text": "oh I didn’t know you ordered those"
+      },
+      {
+        "date": "2025-04-12 03:08:29",
+        "time": "03:08 AM",
+        "sender": "Marcus",
+        "text": "pyou should def. check to make sure that one parent didn’t order something before having the other parent do it"
+      },
+      {
+        "date": "2025-04-12 03:08:55",
+        "time": "03:08 AM",
+        "sender": "Eli",
+        "text": "I’ll just ask mom to send them back"
+      },
+      {
+        "date": "2025-04-12 03:09:15",
+        "time": "03:09 AM",
+        "sender": "Marcus",
+        "text": "ok make sure she is willing to before you wear these"
+      },
+      {
+        "date": "2025-04-12 03:10:54",
+        "time": "03:10 AM",
+        "sender": "Marcus",
+        "text": "i thought that might be the case. ok i’ll return these"
+      },
+      {
+        "date": "2025-04-12 04:02:09",
+        "time": "04:02 AM",
+        "sender": "Marcus",
+        "text": "Quiche is a French tart consisting of a pastry crust filled with savoury custard and pieces of cheese, meat, seafood or vegetables. A well-known variant is quiche lorraine, which includes lardons or b..."
+      },
+      {
+        "date": "2025-04-13 00:17:31",
+        "time": "12:17 AM",
+        "sender": "Eli",
+        "text": "Can I sleepover at Rowan’s tonight"
+      }
+    ]
+  },
+  "basic": {
+    "total_messages": 1241,
+    "marcus_sent": 558,
+    "eli_sent": 683,
+    "messages_with_attachments": 99,
+    "date_range": {
+      "start": "2025-04-04 21:04:09",
+      "end": "2025-11-23 04:21:54"
+    }
+  }
+}

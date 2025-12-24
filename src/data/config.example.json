@@ -1,0 +1,58 @@
+{
+  "people": {
+    "person1": {
+      "name": "Marcus",
+      "short_name": "Marcus",
+      "color": "#007AFF"
+    },
+    "person2": {
+      "name": "Eli",
+      "short_name": "Eli",
+      "color": "#5856D6"
+    }
+  },
+  "imessage": {
+    "chat_id": 777,
+    "db_path": "~/Library/Messages/chat.db",
+    "output_db": "messages.db"
+  },
+  "dates": {
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "title": "2025",
+    "display_range": "January 1 - December 31, 2025"
+  },
+  "hero": {
+    "title": "Marcus & Eli in 2025",
+    "subtitle": "A year in messages",
+    "photo": "default-hero.png",
+    "alt_text": "Photo of Marcus and Eli"
+  },
+  "sections": {
+    "enabled": [
+      "hero",
+      "by_the_numbers",
+      "first_messages",
+      "firsts",
+      "emoji_section",
+      "word_cloud",
+      "message_patterns",
+      "conversation_insights",
+      "voice_and_poetry",
+      "shared_music",
+      "month_timeline",
+      "photo_gallery",
+      "looking_forward"
+    ],
+    "config": {}
+  },
+  "theme": {
+    "bg_primary": "#FFFFFF",
+    "bg_secondary": "#F5F5F5",
+    "accent_primary": "#007AFF",
+    "accent_secondary": "#5856D6"
+  },
+  "spotify": {
+    "enabled": false
+  }
+}
