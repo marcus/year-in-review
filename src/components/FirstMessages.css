@@ -63,6 +63,34 @@
   font-size: 0.95rem;
   line-height: 1.5;
   font-weight: 500;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.message-text a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  word-break: break-all;
+}
+
+.message-bubble.person1 .message-text a {
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration-color: rgba(255, 255, 255, 0.7);
+}
+
+.message-bubble.person1 .message-text a:hover {
+  text-decoration-color: rgba(255, 255, 255, 1);
+}
+
+.message-bubble.person2 .message-text a {
+  color: rgba(0, 0, 0, 0.85);
+  text-decoration-color: rgba(0, 0, 0, 0.5);
+}
+
+.message-bubble.person2 .message-text a:hover {
+  text-decoration-color: rgba(0, 0, 0, 0.9);
 }
 
 .message-time {

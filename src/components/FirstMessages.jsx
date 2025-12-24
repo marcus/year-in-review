@@ -45,6 +45,23 @@ const MessageBubble = ({ message, index, person1, person2 }) => {
       .trim();
   };
 
+  const linkifyText = (text) => {
+    // Convert URLs to clickable links
+    const urlRegex = /(https?:\/\/[^\s]+)/g;
+    const parts = text.split(urlRegex);
+
+    return parts.map((part, index) => {
+      if (part.match(urlRegex)) {
+        return (
+          <a key={index} href={part} target="_blank" rel="noopener noreferrer">
+            {part}
+          </a>
+        );
+      }
+      return part;
+    });
+  };
+
   const displayText = cleanText(message.text);
   const personColor = isFromPerson1 ? person1.color : person2.color;
   const senderClass = isFromPerson1 ? 'person1' : 'person2';
@@ -59,7 +76,7 @@ const MessageBubble = ({ message, index, person1, person2 }) => {
       style={{ '--person-color': personColor }}
     >
       <div className="message-sender">{message.sender}</div>
-      {displayText && <div className="message-text">{displayText}</div>}
+      {displayText && <div className="message-text">{linkifyText(displayText)}</div>}
       {hasSpotify && <SpotifyMiniEmbed url={message.spotify_url} />}
       <div className="message-time">{formatDate(message.date)}</div>
     </motion.div>
