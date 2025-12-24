@@ -577,6 +577,7 @@ def step_run_pipeline(
     steps = [
         ("extract_messages.py", "Extracting messages"),
         ("analyze_messages.py", "Analyzing patterns"),
+        ("generate_monthly_data.py", "Generating monthly timeline"),
         ("extract_images.py", "Extracting images"),
         ("build_config.py", "Building config"),
     ]
