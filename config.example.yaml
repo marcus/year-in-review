@@ -48,7 +48,7 @@ hero:
   # Subtitle displayed below title
   subtitle: "A year in messages"
   # Path to hero image (in public/images/)
-  photo: "hero.jpg"
+  photo: "default-hero.png"
   # Alt text for the hero image
   alt_text: "Photo of person1 and person2"
 

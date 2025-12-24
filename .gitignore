@@ -33,6 +33,7 @@ config.private.yaml
 public/images/*
 !public/images/.gitkeep
 !public/images/*.example.*
+!public/images/default-hero.png
 
 # Temporary data extraction files
 /extracted_messages/

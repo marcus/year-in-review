@@ -101,17 +101,17 @@ const Firsts = () => {
     });
   }
 
-  const firstLove = filterMilestones(stats.milestones.first_i_love_you);
+  const firstLove = filterMilestones(stats.milestones?.first_i_love_you || []);
   if (firstLove.length > 0) {
     keyMilestones.push({ ...firstLove[0], type: 'first_i_love_you' });
   }
 
-  const firstMeeting = filterMilestones(stats.milestones.first_meeting);
+  const firstMeeting = filterMilestones(stats.milestones?.first_meeting || []);
   if (firstMeeting.length > 0) {
     keyMilestones.push({ ...firstMeeting[0], type: 'first_meeting' });
   }
 
-  const anniversaries = filterMilestones(stats.milestones.anniversaries);
+  const anniversaries = filterMilestones(stats.milestones?.anniversaries || []);
   if (anniversaries.length > 0) {
     keyMilestones.push({ ...anniversaries[0], type: 'anniversaries' });
   }

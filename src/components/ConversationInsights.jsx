@@ -71,7 +71,15 @@ const AreaSparkline = ({ data, color, gradientId, height = 80 }) => {
 
 const GoodMorningTracker = () => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.2 });
-  const data = stats.greetings;
+  const data = stats.greetings || { total: 0, by_month: [] };
+  if (!data.by_month || data.by_month.length === 0) {
+    return (
+      <motion.div ref={ref} className="insight-card morning-card">
+        <h3 className="insight-title">Good Morning!</h3>
+        <p>No greeting data available</p>
+      </motion.div>
+    );
+  }
   const peakMonth = data.by_month.reduce((max, m) => m.count > max.count ? m : max, data.by_month[0]);
 
   let runningTotal = 0;
@@ -110,7 +118,16 @@ const GoodMorningTracker = () => {
 
 const LateNightTalks = () => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.2 });
-  const data = stats.late_night;
+  const data = stats.late_night || { total: 0, by_hour: [], messages: [] };
+
+  if (!data.by_hour || data.by_hour.length === 0) {
+    return (
+      <motion.div ref={ref} className="insight-card night-card">
+        <h3 className="insight-title">Night Owls</h3>
+        <p>No late night data available</p>
+      </motion.div>
+    );
+  }
 
   const hourLabels = {
     23: '11pm',

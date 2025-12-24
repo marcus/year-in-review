@@ -112,7 +112,10 @@ const MusicTimeline = ({ person1, person2 }) => {
 const getTrackId = (url) => url.match(/track\/([a-zA-Z0-9]+)/)?.[1];
 
 const getSampledTracks = (maxTracks = 100) => {
-  const linksWithDates = stats.spotify.links
+  const links = stats.spotify?.links || [];
+  if (links.length === 0) return [];
+
+  const linksWithDates = links
     .map(link => ({
       ...link,
       trackId: getTrackId(link.url),
@@ -145,6 +148,9 @@ const SharedMusic = () => {
   const person2 = usePerson2();
   const sectionConfig = useSectionConfig('shared_music');
 
+  const person1Key = person1.name.toLowerCase();
+  const person2Key = person2.name.toLowerCase();
+
   const maxTracks = sectionConfig.max_tracks || 100;
   const tracks = React.useMemo(() => getSampledTracks(maxTracks), [maxTracks]);
 
@@ -172,11 +178,11 @@ const SharedMusic = () => {
           <span className="music-stat-label">Songs Shared</span>
         </div>
         <div className="music-stat">
-          <span className="music-stat-number">{stats.spotify}</span>
+          <span className="music-stat-number">{stats.spotify[`${person1Key}_shared`] || stats.spotify.jane_shared || 0}</span>
           <span className="music-stat-label">From {person1.name}</span>
         </div>
         <div className="music-stat">
-          <span className="music-stat-number">{stats.spotify}</span>
+          <span className="music-stat-number">{stats.spotify[`${person2Key}_shared`] || stats.spotify.john_shared || 0}</span>
           <span className="music-stat-label">From {person2.name}</span>
         </div>
       </motion.div>

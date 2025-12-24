@@ -25,6 +25,23 @@ const EmojiCard = ({ emoji, count, index, maxCount }) => {
 
 const PersonEmojis = ({ name, data, color, delay }) => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.2 });
+
+  // Handle missing or empty data gracefully
+  if (!data || !data.top_10 || data.top_10.length === 0) {
+    return (
+      <motion.div
+        ref={ref}
+        className="person-emojis"
+        initial={{ opacity: 0, y: 30 }}
+        animate={inView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.6, delay }}
+      >
+        <h3 className="person-name" style={{ color }}>{name}'s Favorites</h3>
+        <p className="emoji-total">No emoji data available</p>
+      </motion.div>
+    );
+  }
+
   const maxCount = data.top_10[0]?.count || 1;
 
   return (

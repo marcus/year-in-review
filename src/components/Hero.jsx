@@ -22,7 +22,7 @@ const Hero = () => {
           animate={{ opacity: 1, scale: 1, rotate: -2 }}
           transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
         >
-          <img src={`/images/${hero.photo}`} alt={hero.alt_text} />
+          <img src={hero.photo ? `/images/${hero.photo}` : '/images/default-hero.png'} alt={hero.alt_text} />
         </motion.div>
 
         <motion.h1

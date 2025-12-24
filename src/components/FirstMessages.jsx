@@ -74,7 +74,7 @@ const FirstMessages = () => {
   const allMessages = stats.first_messages || [];
   const messageCount = sectionConfig.message_count || allMessages.length;
   const messages = allMessages.slice(0, messageCount);
-  const startDate = new Date(stats.basic.date_range.start);
+  const startDate = new Date(stats.basic?.date_range?.start || '2025-01-01');
 
   return (
     <section className="first-messages section">
