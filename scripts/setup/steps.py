@@ -214,7 +214,11 @@ def step_chat_selection() -> tuple[int | None, dict | None]:
         search_term = Prompt.ask("Phone number or name (press Enter to see all conversations)", default="")
 
         if search_term:
+            # Normalize phone number for search (remove all non-digits)
+            normalized_search = ''.join(c for c in search_term if c.isdigit())
+
             # Search for matching conversations
+            # Try normalized phone number first, then fall back to name/original search
             search_query = """
                 SELECT
                     c.ROWID,
@@ -226,13 +230,17 @@ def step_chat_selection() -> tuple[int | None, dict | None]:
                 FROM chat c
                 LEFT JOIN chat_message_join cmj ON c.ROWID = cmj.chat_id
                 LEFT JOIN message m ON cmj.message_id = m.ROWID
-                WHERE c.chat_identifier LIKE ? OR c.display_name LIKE ?
+                WHERE
+                    REPLACE(REPLACE(REPLACE(REPLACE(c.chat_identifier, '+', ''), '-', ''), ' ', ''), '(', ''), ')', '') LIKE ?
+                    OR c.chat_identifier LIKE ?
+                    OR c.display_name LIKE ?
                 GROUP BY c.ROWID
                 HAVING message_count > 0
                 ORDER BY message_count DESC
                 LIMIT 50
             """
-            cursor.execute(search_query, (f"%{search_term}%", f"%{search_term}%"))
+            # Search with normalized phone, original term, and name
+            cursor.execute(search_query, (f"%{normalized_search}%", f"%{search_term}%", f"%{search_term}%"))
             chats = cursor.fetchall()
 
             if not chats:
