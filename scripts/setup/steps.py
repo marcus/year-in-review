@@ -201,7 +201,7 @@ def step_chat_selection() -> tuple[int | None, dict | None]:
     Select a chat from iMessage database.
     Returns: (chat_id, chat_info) or (None, None) if failed
     """
-    console.print("\n[bold cyan]Step 3: Select Conversation[/bold cyan]\n")
+    console.print("\n[bold cyan]Step 4: Select Conversation[/bold cyan]\n")
 
     db_path = Path.home() / "Library" / "Messages" / "chat.db"
 
@@ -209,30 +209,62 @@ def step_chat_selection() -> tuple[int | None, dict | None]:
         conn = sqlite3.connect(str(db_path))
         cursor = conn.cursor()
 
-        # Query for chats with message counts
-        query = """
-            SELECT
-                c.ROWID,
-                c.chat_identifier,
-                c.display_name,
-                COUNT(m.ROWID) as message_count,
-                MIN(m.date) as first_msg,
-                MAX(m.date) as last_msg
-            FROM chat c
-            LEFT JOIN chat_message_join cmj ON c.ROWID = cmj.chat_id
-            LEFT JOIN message m ON cmj.message_id = m.ROWID
-            GROUP BY c.ROWID
-            HAVING message_count > 0
-            ORDER BY message_count DESC
-            LIMIT 50
-        """
+        # Ask for phone number first
+        console.print("[dim]Enter the phone number or name of the person to search for.[/dim]")
+        search_term = Prompt.ask("Phone number or name (press Enter to see all conversations)", default="")
 
-        cursor.execute(query)
-        chats = cursor.fetchall()
-        conn.close()
+        if search_term:
+            # Search for matching conversations
+            search_query = """
+                SELECT
+                    c.ROWID,
+                    c.chat_identifier,
+                    c.display_name,
+                    COUNT(m.ROWID) as message_count,
+                    MIN(m.date) as first_msg,
+                    MAX(m.date) as last_msg
+                FROM chat c
+                LEFT JOIN chat_message_join cmj ON c.ROWID = cmj.chat_id
+                LEFT JOIN message m ON cmj.message_id = m.ROWID
+                WHERE c.chat_identifier LIKE ? OR c.display_name LIKE ?
+                GROUP BY c.ROWID
+                HAVING message_count > 0
+                ORDER BY message_count DESC
+                LIMIT 50
+            """
+            cursor.execute(search_query, (f"%{search_term}%", f"%{search_term}%"))
+            chats = cursor.fetchall()
+
+            if not chats:
+                console.print(f"\n[yellow]No conversations found matching '{search_term}'.[/yellow]")
+                console.print("[dim]Showing all conversations instead...[/dim]\n")
+                search_term = ""  # Fall through to show all
+
+        if not search_term:
+            # Query for all chats with message counts
+            query = """
+                SELECT
+                    c.ROWID,
+                    c.chat_identifier,
+                    c.display_name,
+                    COUNT(m.ROWID) as message_count,
+                    MIN(m.date) as first_msg,
+                    MAX(m.date) as last_msg
+                FROM chat c
+                LEFT JOIN chat_message_join cmj ON c.ROWID = cmj.chat_id
+                LEFT JOIN message m ON cmj.message_id = m.ROWID
+                GROUP BY c.ROWID
+                HAVING message_count > 0
+                ORDER BY message_count DESC
+                LIMIT 50
+            """
+
+            cursor.execute(query)
+            chats = cursor.fetchall()
 
         if not chats:
             console.print("[yellow]No conversations found in iMessage database.[/yellow]")
+            conn.close()
             return None, None
 
         # Display chats
