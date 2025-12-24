@@ -15,13 +15,13 @@
   "quotes": [
     {
       "date": "2025-01-02 14:30:00",
-      "sender": "Marcus",
+      "sender": "Jane",
       "text": "Here's to new adventures and old friends",
       "context": "Toasting to the new year"
     },
     {
       "date": "2025-01-15 09:45:00",
-      "sender": "Joe",
+      "sender": "John",
       "text": "Every day is a fresh start",
       "context": null
     }
@@ -29,7 +29,7 @@
   "poems": [
     {
       "date": "2025-01-10 16:20:00",
-      "sender": "Marcus",
+      "sender": "Jane",
       "text": "Snow falls softly on winter mornings\nEach flake a whisper of possibility\nAs the new year unfolds",
       "title": "Winter's Promise"
     }
@@ -37,13 +37,13 @@
   "songs": [
     {
       "spotify_id": "4cOdK2wGLETKBW3PvgPWqLv",
-      "shared_by": "Marcus",
+      "shared_by": "Jane",
       "date": "2025-01-08",
       "context": "Perfect for morning drives"
     },
     {
       "spotify_id": "3n3Ppam7vgaVa1iaRUc9Lp",
-      "shared_by": "Joe",
+      "shared_by": "John",
       "date": "2025-01-20",
       "context": "Can't stop playing this"
     }

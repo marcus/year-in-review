@@ -64,7 +64,7 @@ const ByTheNumbers = () => {
   const picturesShared = imagesData.copied || imagesData.total;
   const daysWithMessages = stats.patterns.total_days_with_messages;
   const longestStreak = stats.patterns.longest_streak_days;
-  const totalEmojis = (stats.emojis[person1Key] || stats.emojis.marcus || {}).total + (stats.emojis[person2Key] || stats.emojis.bonnie || {}).total || 0;
+  const totalEmojis = ((stats.emojis[person1Key] || {}).total || 0) + ((stats.emojis[person2Key] || {}).total || 0) || 0;
   const spotifyLinks = stats.spotify.total;
 
   return (
@@ -96,9 +96,9 @@ const ByTheNumbers = () => {
         viewport={{ once: true }}
       >
         <p className="breakdown-text">
-          <span style={{ color: person1.color }}>{person1.name}</span> sent <span className="highlight" style={{ color: person1.color }}>{(stats.basic[`${person1Key}_sent`] || stats.basic.marcus_sent || 0).toLocaleString()}</span> messages
+          <span style={{ color: person1.color }}>{person1.name}</span> sent <span className="highlight" style={{ color: person1.color }}>{(stats.basic[`${person1Key}_sent`] || 0).toLocaleString()}</span> messages
           <br />
-          <span style={{ color: person2.color }}>{person2.name}</span> sent <span className="highlight" style={{ color: person2.color }}>{(stats.basic[`${person2Key}_sent`] || stats.basic.bonnie_sent || 0).toLocaleString()}</span> messages
+          <span style={{ color: person2.color }}>{person2.name}</span> sent <span className="highlight" style={{ color: person2.color }}>{(stats.basic[`${person2Key}_sent`] || 0).toLocaleString()}</span> messages
         </p>
       </motion.div>
     </section>

@@ -172,11 +172,11 @@ const SharedMusic = () => {
           <span className="music-stat-label">Songs Shared</span>
         </div>
         <div className="music-stat">
-          <span className="music-stat-number">{stats.spotify.marcus_shared}</span>
+          <span className="music-stat-number">{stats.spotify}</span>
           <span className="music-stat-label">From {person1.name}</span>
         </div>
         <div className="music-stat">
-          <span className="music-stat-number">{stats.spotify.bonnie_shared}</span>
+          <span className="music-stat-number">{stats.spotify}</span>
           <span className="music-stat-label">From {person2.name}</span>
         </div>
       </motion.div>

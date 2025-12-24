@@ -109,8 +109,8 @@ const ConversationStats = ({ person1, person2, show_starters }) => {
   const { conversation_starters, longest_streak_days, average_messages_per_day } = stats.patterns;
 
   // Get conversation starters for both people (handle both old and new structure)
-  const person1Starters = conversation_starters[person1.name] || conversation_starters.Marcus || 0;
-  const person2Starters = conversation_starters[person2.name] || conversation_starters.Bonnie || 0;
+  const person1Starters = conversation_starters[person1.name] || 0;
+  const person2Starters = conversation_starters[person2.name] || 0;
   const totalStarters = person1Starters + person2Starters;
   const person1Percent = totalStarters > 0 ? (person1Starters / totalStarters) * 100 : 50;
 

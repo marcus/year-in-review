@@ -12,12 +12,15 @@ from pathlib import Path
 
 # Patterns that might indicate real data
 SUSPICIOUS_PATTERNS = {
-    'real_names': re.compile(r'\b(Marcus|Joe|Alice|Bob|Charlie)\b', re.IGNORECASE),
+    'real_names': re.compile(r'\b(Marcus|Joe|Alice|Bob|Charlie|Bonnie)\b', re.IGNORECASE),
     'phone_numbers': re.compile(r'\+?1?\s?(?:\(\d{3}\)|\d{3})[-.\s]?\d{3}[-.\s]?\d{4}'),
     'email_addresses': re.compile(r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}'),
     'chat_ids': re.compile(r"chat_id['\"]?\s*[:=]\s*['\"]?(\d+)['\"]?"),
     'real_conversations': re.compile(r'(message|text)[\'"]?\s*:\s*[\'"][^\'\"]{50,}[\'"]'),
 }
+
+# Generic/example names that are safe to have in the codebase
+SAFE_GENERIC_NAMES = ['jane', 'john']
 
 # Files/directories to check
 CHECK_PATHS = [
@@ -62,6 +65,17 @@ def check_file(filepath):
         for line_num, line in enumerate(lines, 1):
             matches = pattern.findall(line)
             if matches and 'example' not in line.lower():
+                # For real_names pattern, skip if it's only safe generic names
+                if pattern_name == 'real_names':
+                    line_lower = line.lower()
+                    has_unsafe_names = any(
+                        name in line_lower
+                        for name in ['marcus', 'joe', 'alice', 'bob', 'charlie', 'bonnie']
+                        if name not in SAFE_GENERIC_NAMES
+                    )
+                    if not has_unsafe_names:
+                        continue
+
                 issues.append({
                     'file': filepath,
                     'line': line_num,

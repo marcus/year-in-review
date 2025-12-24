@@ -3,7 +3,7 @@
   "pieces": [
     {
       "date": "2024-03-15 19:30:00",
-      "sender": "Marcus",
+      "sender": "Jane",
       "title": "Spring Thoughts",
       "text": "The world awakens with gentle warmth,\nAs the days grow longer and brighter.\nIn this season of renewal,\nI find myself grateful for every moment with you.\n\nYour laughter echoes through the spring air,\nA reminder that some things are truly precious.",
       "context": "Written on a warm spring evening",
@@ -11,7 +11,7 @@
     },
     {
       "date": "2024-06-22 22:45:00",
-      "sender": "Joe",
+      "sender": "John",
       "title": "Summer Dreams",
       "text": "Golden sunsets and endless possibilities,\nLarge conversations under the stars.\nEvery moment with you feels like a dream\nI never want to wake up from.\n\nThank you for making every day an adventure.",
       "context": "Shared during a beach trip",
@@ -19,7 +19,7 @@
     },
     {
       "date": "2024-09-10 14:20:00",
-      "sender": "Marcus",
+      "sender": "Jane",
       "title": null,
       "text": "Sometimes I think about how lucky I am.\nHow I could have taken a different path,\nMade different choices,\nBut instead I ended up here with you.\n\nIt feels like the universe knew what it was doing.",
       "context": null,
@@ -27,7 +27,7 @@
     },
     {
       "date": "2024-12-01 18:00:00",
-      "sender": "Joe",
+      "sender": "John",
       "title": "Year's End Reflection",
       "text": "As this year comes to a close,\nI want you to know that every moment mattered.\nEvery laugh, every tear, every quiet moment together.\n\nYou've made this year unforgettable.\nHere's to many more together.",
       "context": "Reflection on the year",

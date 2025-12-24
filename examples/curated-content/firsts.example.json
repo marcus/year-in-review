@@ -4,7 +4,7 @@
     {
       "type": "first_message",
       "date": "2023-06-15 10:30:00",
-      "sender": "Marcus",
+      "sender": "Jane",
       "text": "Hey! How's your day going?",
       "icon": "💬",
       "highlight": true
@@ -19,7 +19,7 @@
     {
       "type": "first_i_love_you",
       "date": "2023-11-02 20:15:00",
-      "sender": "Joe",
+      "sender": "John",
       "text": "I love you, Marcus",
       "icon": "❤️",
       "highlight": true
@@ -27,7 +27,7 @@
     {
       "type": "turning_point",
       "date": "2024-02-14 18:00:00",
-      "sender": "Marcus",
+      "sender": "Jane",
       "text": "This is the best day of my life so far",
       "context": "Our first Valentine's Day together",
       "icon": "✨"
