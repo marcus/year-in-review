@@ -20,7 +20,7 @@ people:
 # Configuration for extracting data from iMessage database
 imessage:
   # Run `python scripts/find_chat.py` to find your chat_id
-  chat_id: "REPLACE_WITH_CHAT_ID_FROM_FIND_CHAT_PY"
+  chat_id: "REPLACE_WITH_CHAT_ID_FROM_FIND_CHAT_PY" 
   # Path to macOS Messages database (default location)
   db_path: "~/Library/Messages/chat.db"
   # Where to save extracted message database
@@ -31,13 +31,13 @@ imessage:
 # Define the time period for this year-in-review
 dates:
   # Start date for message filtering (inclusive)
-  start: "2024-01-01"
+  start: "2025-01-01"
   # End date for message filtering (inclusive)
-  end: "2024-12-31"
+  end: "2025-12-31"
   # Display title for the date range
-  title: "2024"
+  title: "2025"
   # How to display the date range (e.g., "January 1 - December 31, 2024")
-  display_range: "January 1 - December 31, 2024"
+  display_range: "January 1 - December 31, 2025"
 
 # HERO SECTION
 # ─────────────────────────────────────────────────────────────────────────
