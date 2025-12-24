@@ -84,10 +84,10 @@ def load_messages():
     cursor = conn.cursor()
 
     cursor.execute("""
-        SELECT id, date, date_unix, sender, decoded_text, has_attachments, service
+        SELECT id, date, timestamp, sender, text, has_media, media_type
         FROM messages
-        WHERE decoded_text IS NOT NULL
-        ORDER BY date_unix
+        WHERE text IS NOT NULL
+        ORDER BY timestamp
     """)
 
     messages = []
@@ -103,7 +103,7 @@ def load_messages():
             'sender': row[3],
             'text': text,
             'has_attachments': row[5],
-            'service': row[6],
+            'media_type': row[6],
             'is_reaction': is_reaction_message(text),
             'is_quote': is_quoted_message(text)
         })

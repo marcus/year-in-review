@@ -1,10 +1,12 @@
 import { motion } from 'framer-motion';
 import { useConfig } from '../context/ConfigContext';
+import { interpolateTemplate } from '../utils/interpolate';
 import './Hero.css';
 
 const Hero = () => {
   const config = useConfig();
-  const { hero, dates } = config;
+  const { hero, dates, people } = config;
+  const interpolatedTitle = interpolateTemplate(hero.title, { person1: people.person1, person2: people.person2 });
 
   return (
     <section className="hero section">
@@ -29,7 +31,7 @@ const Hero = () => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
         >
-          {hero.title}
+          {interpolatedTitle}
           <br />
           <span className="gradient-text">{hero.subtitle}</span>
         </motion.h1>
