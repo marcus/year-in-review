@@ -1,0 +1,111 @@
+.first-messages {
+  padding: var(--spacing-xl) var(--spacing-md);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin-bottom: var(--spacing-lg);
+  font-weight: 300;
+}
+
+.messages-container {
+  max-width: 600px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+}
+
+.message-bubble {
+  max-width: 80%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: 20px;
+  position: relative;
+  background-color: var(--person-color);
+}
+
+.message-bubble.person1 {
+  align-self: flex-end;
+  color: #FFFFFF;
+  border-bottom-right-radius: 4px;
+}
+
+.message-bubble.person2 {
+  align-self: flex-start;
+  color: #000000;
+  border-bottom-left-radius: 4px;
+}
+
+.message-sender {
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.85;
+}
+
+.message-bubble.person1 .message-sender {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.message-bubble.person2 .message-sender {
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.message-text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.message-time {
+  font-size: 0.7rem;
+  margin-top: 8px;
+  text-align: right;
+}
+
+.message-bubble.person1 .message-time {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.message-bubble.person2 .message-time {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.message-bubble.has-spotify {
+  padding-bottom: var(--spacing-xs);
+}
+
+.spotify-mini-embed {
+  border-radius: 12px;
+  margin-top: 8px;
+  display: block;
+}
+
+.first-messages-footer {
+  margin-top: var(--spacing-lg);
+  text-align: center;
+}
+
+.first-messages-footer p {
+  color: var(--text-secondary);
+  font-style: italic;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+  .messages-container {
+    padding: var(--spacing-sm);
+  }
+
+  .message-bubble {
+    max-width: 90%;
+  }
+}

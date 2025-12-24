@@ -1,0 +1,72 @@
+/**
+ * Custom Section Styles Template
+ *
+ * Uses CSS custom properties from index.css for consistency.
+ * Customize these styles for your section.
+ */
+
+.your-section-name {
+  padding: var(--spacing-lg) var(--spacing-md);
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.your-section-name .section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+}
+
+.your-section-content {
+  max-width: 1200px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.person-card {
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-md);
+  transition: var(--transition-smooth);
+}
+
+.person-card:hover {
+  background: var(--bg-accent);
+  transform: translateY(-4px);
+}
+
+.person-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.person-card p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.stats-display {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--spacing-md);
+  background: var(--bg-tertiary);
+  border-radius: var(--border-radius);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .your-section-name {
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+
+  .your-section-content {
+    grid-template-columns: 1fr;
+  }
+}

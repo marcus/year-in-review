@@ -1,0 +1,380 @@
+.voice-poetry {
+  padding: var(--spacing-xl) var(--spacing-md);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* Voice Memo Stats */
+.voice-memo-stats {
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+  border-radius: 24px;
+  padding: var(--spacing-lg);
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  margin-bottom: var(--spacing-xl);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.voice-memo-stats::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 30%, rgba(233, 30, 99, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.voice-icon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-sm);
+  filter: drop-shadow(0 4px 12px rgba(233, 30, 99, 0.3));
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.voice-total {
+  margin-bottom: var(--spacing-md);
+}
+
+.voice-number {
+  display: block;
+  font-size: 4rem;
+  font-weight: 900;
+  font-family: var(--font-display);
+  background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple), var(--accent-cyan));
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 4s ease infinite;
+  letter-spacing: -0.02em;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.voice-label {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 500;
+}
+
+.voice-breakdown {
+  margin-top: var(--spacing-md);
+}
+
+.voice-bar-container {
+  display: flex;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--bg-accent);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.voice-bar {
+  height: 100%;
+  position: relative;
+}
+
+.voice-bar.person1 {
+  background: linear-gradient(90deg, var(--person-color), var(--person-color));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--person-color) 40%, transparent);
+}
+
+.voice-bar.person2 {
+  background: linear-gradient(90deg, var(--person-color), var(--person-color));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--person-color) 40%, transparent);
+}
+
+.voice-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--spacing-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.person1-label {
+  color: var(--accent-green);
+}
+
+.person2-label {
+  color: var(--accent-purple);
+}
+
+/* Poetry Section Header */
+.poetry-section {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+}
+
+.poetry-title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+  color: var(--text-primary);
+  position: relative;
+  display: inline-block;
+}
+
+.poetry-title::before,
+.poetry-title::after {
+  content: '✦';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  color: var(--accent-purple);
+  opacity: 0.6;
+}
+
+.poetry-title::before {
+  left: -2rem;
+}
+
+.poetry-title::after {
+  right: -2rem;
+}
+
+.poetry-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+/* Poetry Grid - Masonry-style staggered layout */
+.poetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-lg);
+  max-width: 1100px;
+  width: 100%;
+  padding: 0 var(--spacing-sm);
+}
+
+/* Poetry Cards - Editorial/Literary Style */
+.poetry-card {
+  background: linear-gradient(145deg, var(--bg-secondary), var(--bg-tertiary));
+  border-radius: 20px;
+  padding: var(--spacing-lg);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-smooth);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.poetry-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Stagger cards for visual interest */
+.poetry-card:nth-child(odd) {
+  transform: translateY(0);
+}
+
+.poetry-card:nth-child(even) {
+  transform: translateY(var(--spacing-md));
+}
+
+.poetry-card:nth-child(even):hover {
+  transform: translateY(calc(var(--spacing-md) - 4px));
+}
+
+/* Large decorative quote mark */
+.poetry-card::before {
+  content: '"';
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  font-family: var(--font-display);
+  font-size: 8rem;
+  font-weight: 900;
+  opacity: 0.06;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Accent glow */
+.poetry-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 20px 20px 0 0;
+}
+
+.poetry-card.person1::after {
+  background: linear-gradient(90deg, var(--person-color), transparent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--person-color) 30%, transparent);
+}
+
+.poetry-card.person2::after {
+  background: linear-gradient(90deg, var(--person-color), transparent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--person-color) 30%, transparent);
+}
+
+.poetry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+  position: relative;
+  z-index: 1;
+}
+
+.poetry-sender {
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.poetry-sender::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.poetry-card.person1 .poetry-sender {
+  color: var(--person-color);
+}
+
+.poetry-card.person1 .poetry-sender::before {
+  background: var(--person-color);
+  box-shadow: 0 0 8px var(--person-color);
+}
+
+.poetry-card.person2 .poetry-sender {
+  color: var(--person-color);
+}
+
+.poetry-card.person2 .poetry-sender::before {
+  background: var(--person-color);
+  box-shadow: 0 0 8px var(--person-color);
+}
+
+.poetry-date {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  opacity: 0.7;
+}
+
+.poetry-text {
+  font-family: var(--font-family);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-primary);
+  font-weight: 400;
+  position: relative;
+  z-index: 1;
+  padding-left: var(--spacing-sm);
+  border-left: 2px solid rgba(255, 255, 255, 0.1);
+  letter-spacing: 0.01em;
+}
+
+/* Closing quote decoration */
+.poetry-text::after {
+  content: ' "';
+  opacity: 0.3;
+}
+
+/* Mobile Styles */
+@media (max-width: 900px) {
+  .poetry-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .poetry-card:nth-child(even) {
+    transform: translateY(0);
+  }
+
+  .poetry-card:nth-child(even):hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 768px) {
+  .voice-number {
+    font-size: 3rem;
+  }
+
+  .poetry-title {
+    font-size: 2rem;
+  }
+
+  .poetry-title::before,
+  .poetry-title::after {
+    display: none;
+  }
+
+  .poetry-card {
+    padding: var(--spacing-md);
+  }
+
+  .poetry-card::before {
+    font-size: 5rem;
+    top: -5px;
+    left: 10px;
+  }
+
+  .poetry-text {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 480px) {
+  .voice-poetry {
+    padding: var(--spacing-lg) var(--spacing-sm);
+  }
+
+  .voice-memo-stats {
+    padding: var(--spacing-md);
+  }
+
+  .voice-icon {
+    font-size: 3rem;
+  }
+
+  .voice-number {
+    font-size: 2.5rem;
+  }
+
+  .voice-label {
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+  }
+
+  .poetry-subtitle {
+    font-size: 0.95rem;
+  }
+}

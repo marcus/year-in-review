@@ -1,0 +1,150 @@
+.poem-card {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.poem-card-border {
+  position: relative;
+  padding: 2px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent-green), var(--accent-purple));
+  transition: var(--transition-smooth);
+}
+
+.poem-card.person1 .poem-card-border {
+  background: linear-gradient(135deg, var(--person-color, #007AFF), color-mix(in srgb, var(--person-color, #007AFF) 30%, transparent));
+}
+
+.poem-card.person2 .poem-card-border {
+  background: linear-gradient(135deg, var(--person-color, #FF2D55), color-mix(in srgb, var(--person-color, #FF2D55) 30%, transparent));
+}
+
+.poem-card-border:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.poem-card-content {
+  background: var(--bg-secondary);
+  border-radius: 14px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.poem-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.poem-image {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.poem-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.poem-text {
+  font-family: var(--font-family);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.85;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  text-align: left;
+  padding: 8px 0;
+  letter-spacing: 0.01em;
+}
+
+.poem-context {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.poem-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.poem-sender {
+  font-weight: 600;
+}
+
+.poem-card.person1 .poem-sender {
+  color: var(--person-color, #007AFF);
+}
+
+.poem-card.person2 .poem-sender {
+  color: var(--person-color, #FF2D55);
+}
+
+.poem-separator {
+  opacity: 0.5;
+}
+
+.poem-date {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .poem-card-content {
+    padding: 24px 20px;
+    gap: 16px;
+  }
+
+  .poem-title {
+    font-size: 1.5rem;
+  }
+
+  .poem-text {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .poem-context {
+    font-size: 0.875rem;
+  }
+
+  .poem-meta {
+    font-size: 0.8125rem;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .poem-card-content {
+    padding: 20px 16px;
+  }
+
+  .poem-title {
+    font-size: 1.25rem;
+  }
+
+  .poem-text {
+    font-size: 0.9375rem;
+  }
+}

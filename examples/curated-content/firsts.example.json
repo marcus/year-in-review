@@ -1,0 +1,50 @@
+{
+  "description": "Curated 'first' moments to highlight in the Firsts section",
+  "moments": [
+    {
+      "type": "first_message",
+      "date": "2023-06-15 10:30:00",
+      "sender": "Marcus",
+      "text": "Hey! How's your day going?",
+      "icon": "💬",
+      "highlight": true
+    },
+    {
+      "type": "first_meeting",
+      "date": "2023-07-20",
+      "title": "First Time Meeting",
+      "description": "Met at a coffee shop downtown. It was sunny and perfect.",
+      "icon": "👋"
+    },
+    {
+      "type": "first_i_love_you",
+      "date": "2023-11-02 20:15:00",
+      "sender": "Joe",
+      "text": "I love you, Marcus",
+      "icon": "❤️",
+      "highlight": true
+    },
+    {
+      "type": "turning_point",
+      "date": "2024-02-14 18:00:00",
+      "sender": "Marcus",
+      "text": "This is the best day of my life so far",
+      "context": "Our first Valentine's Day together",
+      "icon": "✨"
+    },
+    {
+      "type": "custom",
+      "date": "2024-05-10",
+      "title": "First Road Trip",
+      "description": "Took our first road trip together to the coast",
+      "icon": "🚗"
+    },
+    {
+      "type": "custom",
+      "date": "2024-08-03",
+      "title": "First Concert",
+      "description": "Went to our first concert together - it was amazing!",
+      "icon": "🎵"
+    }
+  ]
+}

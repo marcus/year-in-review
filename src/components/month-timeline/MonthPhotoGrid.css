@@ -1,0 +1,397 @@
+.month-photo-grid-container {
+  width: 100%;
+  margin: 2rem 0;
+}
+
+.month-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  width: 100%;
+}
+
+.photo-grid-item {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: pointer;
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.photo-grid-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.photo-grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.4) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity var(--transition-smooth);
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+}
+
+.photo-grid-item:hover .photo-overlay {
+  opacity: 1;
+}
+
+.photo-info {
+  width: 100%;
+  color: white;
+}
+
+.photo-caption {
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.photo-meta {
+  font-size: 0.75rem;
+  opacity: 0.9;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.photo-divider {
+  opacity: 0.5;
+}
+
+.photo-sender {
+  opacity: 0.8;
+}
+
+/* View All Link */
+.view-all-photos {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.view-all-photos p {
+  font-size: 0.9rem;
+  color: var(--accent-purple);
+  opacity: 0.8;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Lightbox Modal */
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 2rem;
+  cursor: pointer;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  cursor: default;
+}
+
+
+.lightbox-close {
+  position: absolute;
+  top: -3rem;
+  right: 0;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 3rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.5rem;
+  opacity: 0.7;
+  transition: opacity var(--transition-smooth);
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-close:hover {
+  opacity: 1;
+}
+
+.lightbox-info {
+  text-align: center;
+  color: white;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.lightbox-caption {
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin: 0 0 0.75rem 0;
+  line-height: 1.5;
+}
+
+.lightbox-meta {
+  font-size: 0.875rem;
+  opacity: 0.7;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.lightbox-divider {
+  opacity: 0.5;
+}
+
+/* Navigation buttons */
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.lightbox-nav svg {
+  width: 24px;
+  height: 24px;
+}
+
+.lightbox-prev {
+  left: 1rem;
+}
+
+.lightbox-next {
+  right: 1rem;
+}
+
+/* Image container with click zones */
+.lightbox-image-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-image-container img {
+  max-width: 100%;
+  max-height: calc(90vh - 120px);
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-click-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 25%;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.lightbox-click-prev {
+  left: 0;
+  cursor: w-resize;
+}
+
+.lightbox-click-next {
+  right: 0;
+  cursor: e-resize;
+}
+
+/* Counter */
+.lightbox-counter {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 0 0.5rem 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .month-photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .photo-grid-item {
+    border-radius: 8px;
+  }
+
+  .photo-overlay {
+    padding: 0.75rem;
+  }
+
+  .photo-caption {
+    font-size: 0.8125rem;
+  }
+
+  .photo-meta {
+    font-size: 0.6875rem;
+  }
+
+  .photo-lightbox {
+    padding: 1rem;
+  }
+
+  .lightbox-image-container img {
+    max-height: calc(90vh - 100px);
+  }
+
+  .lightbox-close {
+    top: -2.5rem;
+    font-size: 2.5rem;
+  }
+
+  .lightbox-nav {
+    width: 40px;
+    height: 40px;
+  }
+
+  .lightbox-nav svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .lightbox-caption {
+    font-size: 1rem;
+  }
+
+  .lightbox-meta {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .month-photo-grid {
+    gap: 0.5rem;
+  }
+
+  .photo-grid-item {
+    border-radius: 6px;
+  }
+
+  /* Show overlay on mobile by default (no hover) */
+  .photo-overlay {
+    opacity: 1;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.8) 0%,
+      rgba(0, 0, 0, 0.3) 40%,
+      transparent 60%
+    );
+    padding: 0.5rem;
+  }
+
+  .photo-caption {
+    font-size: 0.75rem;
+    -webkit-line-clamp: 1;
+  }
+
+  .photo-meta {
+    font-size: 0.625rem;
+  }
+
+  .view-all-photos p {
+    font-size: 0.8125rem;
+  }
+
+  .lightbox-content {
+    gap: 1rem;
+  }
+
+  .lightbox-image-container img {
+    max-height: calc(90vh - 80px);
+    border-radius: 8px;
+  }
+
+  .lightbox-nav {
+    width: 36px;
+    height: 36px;
+  }
+
+  .lightbox-nav svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .lightbox-prev {
+    left: 0.5rem;
+  }
+
+  .lightbox-next {
+    right: 0.5rem;
+  }
+
+  .lightbox-close {
+    top: -2rem;
+    font-size: 2rem;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .lightbox-caption {
+    font-size: 0.9375rem;
+  }
+
+  .lightbox-meta {
+    font-size: 0.75rem;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .lightbox-divider {
+    display: none;
+  }
+}

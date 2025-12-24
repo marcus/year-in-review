@@ -1,0 +1,222 @@
+.word-cloud {
+  padding: var(--spacing-xl) var(--spacing-md);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.word-cloud::before {
+  content: '';
+  position: absolute;
+  bottom: -20%;
+  right: 5%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.08) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.word-stats {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  margin: var(--spacing-md) 0 var(--spacing-lg);
+  position: relative;
+  z-index: 1;
+}
+
+.word-stat {
+  text-align: center;
+  padding: var(--spacing-md);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(10px);
+  transition: var(--transition-smooth);
+}
+
+.word-stat:hover {
+  border-color: rgba(29, 185, 84, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.stat-num {
+  display: block;
+  font-size: 2.8rem;
+  font-weight: 900;
+  font-family: var(--font-mono);
+  background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.stat-lbl {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Split Cloud Layout */
+.split-cloud-container {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: var(--spacing-md);
+  width: 100%;
+  max-width: 1000px;
+  min-height: 350px;
+  position: relative;
+  z-index: 1;
+}
+
+.word-cloud-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-md);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.side-label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.floating-container {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  gap: 8px 12px;
+  padding: var(--spacing-sm);
+  position: relative;
+}
+
+.floating-word {
+  text-transform: capitalize;
+  cursor: default;
+  white-space: nowrap;
+  transition: transform 0.2s ease, text-shadow 0.2s ease;
+  will-change: transform;
+}
+
+.floating-word:hover {
+  transform: scale(1.15) !important;
+}
+
+.floating-word.top-word {
+  text-shadow: 0 0 20px currentColor, 0 0 40px currentColor;
+}
+
+.floating-word.mid-word {
+  text-shadow: 0 0 10px currentColor;
+}
+
+/* Center Divider */
+.cloud-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  position: relative;
+}
+
+.cloud-divider::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  bottom: 10%;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.1) 20%,
+    rgba(255, 255, 255, 0.1) 80%,
+    transparent
+  );
+}
+
+.shared-word {
+  font-size: 1.8rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--accent-pink), var(--accent-orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-transform: capitalize;
+  z-index: 2;
+  padding: var(--spacing-xs);
+  background-color: var(--bg-primary);
+}
+
+@media (max-width: 768px) {
+  .word-stats {
+    gap: var(--spacing-md);
+  }
+
+  .stat-num {
+    font-size: 2rem;
+  }
+
+  .split-cloud-container {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    min-height: auto;
+  }
+
+  .word-cloud-side {
+    min-height: 200px;
+  }
+
+  .cloud-divider {
+    width: 100%;
+    height: 60px;
+    flex-direction: row;
+  }
+
+  .cloud-divider::before {
+    top: 50%;
+    bottom: auto;
+    left: 10%;
+    right: 10%;
+    width: auto;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(255, 255, 255, 0.1) 20%,
+      rgba(255, 255, 255, 0.1) 80%,
+      transparent
+    );
+  }
+
+  .shared-word {
+    font-size: 1.5rem;
+  }
+
+  .floating-word {
+    font-size: 0.9rem !important;
+  }
+}
