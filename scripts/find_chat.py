@@ -25,9 +25,9 @@ def normalize_phone(phone_str):
     Normalize phone number by removing all non-digit characters.
 
     Examples:
-      "(650) 387-5182" -> "6503875182"
-      "+1-650-387-5182" -> "16503875182"
-      "650.387.5182" -> "6503875182"
+      "(555) 010-9999" -> "5550109999"
+      "+1-555-010-9999" -> "15550109999"
+      "555.010.9999" -> "5550109999"
     """
     if not phone_str:
         return phone_str

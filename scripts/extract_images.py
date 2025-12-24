@@ -25,7 +25,7 @@ PERSON2 = config['people']['person2']['name']
 IMESSAGE_DB = os.path.expanduser(config['imessage']['db_path'])
 LOCAL_DB = config['imessage'].get('output_db', 'messages.db')
 OUTPUT_DIR = 'public/images'
-MANIFEST_PATH = 'images.json'
+MANIFEST_PATH = os.path.join(os.path.dirname(__file__), '..', 'src', 'data', 'images.json')
 
 
 def get_attachments_from_imessage():

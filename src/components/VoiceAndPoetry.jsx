@@ -134,17 +134,17 @@ const VoiceAndPoetry = () => {
     {
       date: "2024-12-29 17:22:11",
       sender: person1.name,
-      text: "i'm not really sure how to say this because the only thing i am trying to express is gratitude and i hope it's okay. but you showing up seemingly out of the blue at that moment and being open enough to hold my hand and put your head on my skinny shoulder for a few minutes felt like being seen by the universe in the most gentle and loving way at exactly the right time. thank you so much for being so kind and accepting. it was a big step in the healing process here.",
+      text: "This is a placeholder for a meaningful message exchanged between the two people. It captures a moment of gratitude or connection that was shared during the year.",
     },
     {
       date: "2025-01-04 22:08:10",
       sender: person1.name,
-      text: "It just doesn't feel possible that meeting you right at this time is anything other than the universe or God or whatever it is reminding me that I can be loved and I am. It's hard to believe but it's here. Thank you. I really do feel so much... a completely whole, completely full feeling. I don't know if any of that translates because it's so big, but it doesn't fit in words.",
+      text: "Another example of a heartfelt message that illustrates the bond and experiences shared throughout 2025. These reflections help make the year-in-review personal and memorable.",
     },
     {
       date: "2025-01-06 21:33:20",
       sender: person2.name,
-      text: "My belly is fluttery, an urgency—for what? My muscles are tense, my legs are braced, my jaw aches and creaks like an ancient elevator pulley. But why? A longing. You're missing it. There's almost no more time. Pull to what? Live. Love. Experience. Shine. Burn burn burn in all of it. Burning life, consume sunsets, the color of aspen leaves, soft feathers of the dandelion, the caressing shifts of the river on your fingertips. Burning life, burn burning love, ignite with vulnerability like a nebula daring to burn in the blackness of space. Rebelliously, relentlessly burn in love.",
+      text: "A poetic reflection or a shared observation that highlights the beauty of the moments experienced together. This placeholder section is designed to showcase the written words that defined the year.",
     },
   ];
 

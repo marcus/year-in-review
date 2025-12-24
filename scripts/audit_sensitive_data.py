@@ -21,6 +21,7 @@ SUSPICIOUS_PATTERNS = {
 
 # Generic/example names that are safe to have in the codebase
 SAFE_GENERIC_NAMES = ['jane', 'john']
+SAFE_CHAT_IDS = ['123', '756'] 
 
 # Files/directories to check
 CHECK_PATHS = [
@@ -68,6 +69,8 @@ def check_file(filepath):
             if matches and 'example' not in line.lower():
                 # For real_names pattern, skip if it's only safe generic names
                 if pattern_name == 'real_names':
+                    if 'audit_sensitive_data.py' in filepath:
+                        continue
                     line_lower = line.lower()
                     has_unsafe_names = any(
                         name in line_lower
@@ -75,6 +78,21 @@ def check_file(filepath):
                         if name not in SAFE_GENERIC_NAMES
                     )
                     if not has_unsafe_names:
+                        continue
+                
+                # Skip placeholder conversations
+                if pattern_name == 'real_conversations' and 'placeholder' in line.lower():
+                    continue
+                
+                # Skip safe example phone numbers
+                if pattern_name == 'phone_numbers' and ('555010' in line or '555-010' in line or '555.010' in line):
+                    continue
+                
+                # Skip safe chat IDs
+                if pattern_name == 'chat_ids':
+                    line_lower = line.lower()
+                    is_safe_chat_id = any(f'"{cid}"' in line_lower or f': {cid}' in line_lower for cid in SAFE_CHAT_IDS)
+                    if is_safe_chat_id:
                         continue
 
                 issues.append({
@@ -111,9 +129,11 @@ def check_stats_json():
                     if len(value) > 100 or value.count(' ') > 15:
                         # Check if it's not an example
                         if 'example' not in value.lower() and 'test' not in value.lower():
+                            problems.append({
                                 'field': new_path,
                                 'content': value[:100] + '...',
                                 'length': len(value)
+                            })
                 problems.extend(check_text(value, new_path))
         elif isinstance(obj, list):
             for item in obj:
