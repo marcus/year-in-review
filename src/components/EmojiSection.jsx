@@ -59,8 +59,11 @@ const EmojiSection = () => {
   const person2 = usePerson2();
 
   // Get emoji data for both people - support both old and new stats structure
-  const person1Data = stats.emojis.person1?.emojis || stats.emojis.marcus || {};
-  const person2Data = stats.emojis.person2?.emojis || stats.emojis.bonnie || {};
+  const person1Key = person1.name.toLowerCase();
+  const person2Key = person2.name.toLowerCase();
+
+  const person1Data = stats.emojis.person1?.emojis || stats.emojis[person1Key] || stats.emojis.marcus || {};
+  const person2Data = stats.emojis.person2?.emojis || stats.emojis[person2Key] || stats.emojis.bonnie || {};
 
   const totalEmojis = (person1Data.total || 0) + (person2Data.total || 0);
 

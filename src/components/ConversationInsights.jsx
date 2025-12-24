@@ -268,10 +268,15 @@ const ResponseTimeStats = ({ person1, person2 }) => {
 const MessageLengthJourney = ({ person1, person2 }) => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.2 });
   const data = stats.message_length;
-  const maxLength = Math.max(...data.flatMap(m => [m.marcus_avg, m.bonnie_avg]));
 
-  const firstMonthAvg = (data[0].marcus_avg + data[0].bonnie_avg) / 2;
-  const lastMonthAvg = (data[data.length - 1].marcus_avg + data[data.length - 1].bonnie_avg) / 2;
+  // Map to person-specific keys
+  const person1Key = `${person1.name.toLowerCase()}_avg`;
+  const person2Key = `${person2.name.toLowerCase()}_avg`;
+
+  const maxLength = Math.max(...data.flatMap(m => [m[person1Key] || m.marcus_avg, m[person2Key] || m.bonnie_avg]));
+
+  const firstMonthAvg = ((data[0][person1Key] || data[0].marcus_avg) + (data[0][person2Key] || data[0].bonnie_avg)) / 2;
+  const lastMonthAvg = ((data[data.length - 1][person1Key] || data[data.length - 1].marcus_avg) + (data[data.length - 1][person2Key] || data[data.length - 1].bonnie_avg)) / 2;
   const trend = lastMonthAvg < firstMonthAvg ? 'shorter' : 'longer';
 
   return (
@@ -293,14 +298,14 @@ const MessageLengthJourney = ({ person1, person2 }) => {
                 className="length-bar person1"
                 style={{ '--person-color': person1.color }}
                 initial={{ height: 0 }}
-                animate={inView ? { height: `${(month.marcus_avg / maxLength) * 80}px` } : {}}
+                animate={inView ? { height: `${(((month[person1Key] || month.marcus_avg)) / maxLength) * 80}px` } : {}}
                 transition={{ duration: 0.5, delay: idx * 0.04 }}
               />
               <motion.div
                 className="length-bar person2"
                 style={{ '--person-color': person2.color }}
                 initial={{ height: 0 }}
-                animate={inView ? { height: `${(month.bonnie_avg / maxLength) * 80}px` } : {}}
+                animate={inView ? { height: `${(((month[person2Key] || month.bonnie_avg)) / maxLength) * 80}px` } : {}}
                 transition={{ duration: 0.5, delay: idx * 0.04 + 0.1 }}
               />
             </div>
@@ -321,6 +326,10 @@ const UniqueWords = ({ person1, person2 }) => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.2 });
   const data = stats.unique_words;
 
+  // Map person names to data keys
+  const person1Key = person1.name.toLowerCase();
+  const person2Key = person2.name.toLowerCase();
+
   return (
     <motion.div
       ref={ref}
@@ -336,7 +345,7 @@ const UniqueWords = ({ person1, person2 }) => {
         <div className="unique-column">
           <h4 className="column-header person1" style={{ color: person1.color }}>{person1.name} says</h4>
           <div className="word-list">
-            {(data.marcus || []).slice(0, 8).map((item, idx) => (
+            {(data[person1Key] || data.marcus || []).slice(0, 8).map((item, idx) => (
               <motion.span
                 key={idx}
                 className="word-tag person1"
@@ -355,7 +364,7 @@ const UniqueWords = ({ person1, person2 }) => {
         <div className="unique-column">
           <h4 className="column-header person2" style={{ color: person2.color }}>{person2.name} says</h4>
           <div className="word-list">
-            {(data.bonnie || []).slice(0, 8).map((item, idx) => (
+            {(data[person2Key] || data.bonnie || []).slice(0, 8).map((item, idx) => (
               <motion.span
                 key={idx}
                 className="word-tag person2"
