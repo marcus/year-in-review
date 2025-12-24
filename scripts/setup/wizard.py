@@ -12,6 +12,7 @@ from .steps import (
     step_date_range,
     step_sections,
     step_run_pipeline,
+    step_monthly_narratives_info,
     step_preview,
 )
 
@@ -138,7 +139,10 @@ def run_wizard(demo_mode: bool = False, quick_mode: bool = False):
     # Print summary
     print_summary(person1, person2, start_date, end_date, title, data_source == "demo", sections)
 
-    # Step 9: Preview
+    # Step 9: Monthly narratives instructions
+    step_monthly_narratives_info()
+
+    # Step 10: Preview
     step_preview()
 
     return True

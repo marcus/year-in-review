@@ -622,9 +622,70 @@ def step_run_pipeline(
     return True
 
 
+def step_monthly_narratives_info() -> None:
+    """Display instructions for generating monthly narratives."""
+    console.print("\n[bold cyan]Optional: Generate Monthly Narratives[/bold cyan]\n")
+
+    console.print(
+        Panel(
+            "[bold white]Want richer 'Our Year Together' stories?[/bold white]\n\n"
+            "The setup created basic monthly data, but you can generate detailed narratives with:\n"
+            "• Meaningful quotes from each month\n"
+            "• Poems shared between you\n"
+            "• Song context and memories\n"
+            "• Milestone events and themes\n\n"
+            "[dim]This step is optional and can be done anytime.[/dim]",
+            title="📖 Monthly Narratives",
+            border_style="cyan",
+            padding=(1, 2),
+        )
+    )
+
+    if not Confirm.ask("\nWould you like to see instructions for generating narratives?", default=True):
+        return
+
+    console.print("\n[bold cyan]How to Generate Monthly Narratives:[/bold cyan]\n")
+
+    console.print("1. [white]Review the prompts:[/white]")
+    console.print("   • prompts/month-narrative-prompt.md")
+    console.print("   • prompts/month-narrative-format.md")
+    console.print("   • prompts/README.md\n")
+
+    console.print("2. [white]Use Claude Code or similar:[/white]")
+    console.print('   Send: "Generate monthly narrative for [Month YYYY] using prompts in /prompts/"\n')
+
+    console.print("3. [white]For each month:[/white]")
+    console.print("   • Claude queries your messages database")
+    console.print("   • Analyzes conversations and context")
+    console.print("   • Generates rich narrative JSON")
+    console.print("   • Saves to src/data/months/[YYYY-MM].json\n")
+
+    console.print("4. [white]Tips:[/white]")
+    console.print("   • Each month takes 5-10 minutes")
+    console.print("   • Review and personalize the output")
+    console.print("   • Include inside jokes and context")
+    console.print("   • Verify quotes are accurate\n")
+
+    console.print(
+        Panel(
+            "[bold]Example Prompt:[/bold]\n\n"
+            '"I need help generating a monthly narrative for January 2025.\n\n'
+            "Please read:\n"
+            "1. prompts/month-narrative-prompt.md\n"
+            "2. prompts/month-narrative-format.md\n\n"
+            "Then follow the instructions to generate the narrative and save to\n"
+            'src/data/months/2025-01.json using names from my config.json"',
+            border_style="dim",
+            padding=(1, 2),
+        )
+    )
+
+    console.print("\n[dim]For detailed instructions, see: prompts/README.md[/dim]")
+
+
 def step_preview() -> None:
     """Start dev server and open browser."""
-    console.print("\n[bold cyan]Step 8: Preview[/bold cyan]\n")
+    console.print("\n[bold cyan]Step 10: Preview[/bold cyan]\n")
 
     console.print("[cyan]Starting development server...[/cyan]")
 

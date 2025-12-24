@@ -38,7 +38,8 @@ const MusicTimeline = ({ person1, person2 }) => {
   const person1Key = person1.name.toLowerCase();
   const person2Key = person2.name.toLowerCase();
 
-  stats.spotify.links.forEach(link => {
+  const links = stats.spotify?.links || [];
+  links.forEach(link => {
     const date = new Date(link.date);
     const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
     const monthLabel = date.toLocaleDateString('en-US', { month: 'short', year: '2-digit' });

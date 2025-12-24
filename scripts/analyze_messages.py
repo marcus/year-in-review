@@ -37,12 +37,32 @@ def clean_text(text):
     # Remove trailing iMessage metadata
     text = re.sub(r'\s*&?__kIM[^\s]*.*$', '', text)
 
+    # Remove leading punctuation/symbols that are artifacts (but keep quotes, dashes, etc.)
+    text = re.sub(r'^[)(\[\]{}*+#@$%^&_=|\\/<>~`]+', '', text)
+
     # Remove leading single-letter artifacts from iMessage encoding
     # Patterns detected:
     # - lowercase + uppercase: "dOMG" -> "OMG"
+    # - uppercase + lowercase (NOT common words): "Tget" -> "get", "Hmake" -> "make"
     # - any letter + "http": "Ohttps://" -> "https://"
     # - any letter + "i " or "i'": "Ci believe" -> "i believe"
     # BUT NOT: uppercase + uppercase: "OMG" stays "OMG"
+    # BUT NOT: Common sentence starters: "Can", "Because", "Old", etc.
+
+    # Common words that should not have first letter removed
+    preserve_words = {
+        'can', 'could', 'will', 'would', 'should', 'must', 'may', 'might',
+        'do', 'did', 'does', 'has', 'have', 'had', 'is', 'was', 'were', 'are',
+        'the', 'this', 'that', 'these', 'those', 'there', 'then',
+        'because', 'but', 'and', 'or', 'so', 'if', 'when', 'where', 'who', 'what', 'which',
+        'my', 'your', 'his', 'her', 'our', 'their',
+        'old', 'new', 'big', 'small', 'good', 'bad', 'nice', 'great',
+        'bus', 'car', 'yes', 'no', 'not', 'all', 'any', 'some',
+        'just', 'only', 'also', 'even', 'still', 'now', 'here',
+        'one', 'two', 'first', 'last', 'next',
+        'ok', 'okay', 'oh', 'um', 'uh', 'wow'
+    }
+
     if len(text) > 2 and text[0].isalpha():
         second_char = text[1]
         rest = text[1:]
@@ -50,11 +70,27 @@ def clean_text(text):
         # Case 1: lowercase followed by uppercase (e.g., "dOMG")
         if text[0].islower() and second_char.isupper():
             text = rest
-        # Case 2: any letter followed by "http" (e.g., "Ohttps://")
+        # Case 2: uppercase followed by lowercase (e.g., "Tget", "Hmake")
+        # But preserve common sentence-starting words
+        elif text[0].isupper() and second_char.islower():
+            # Check if this looks like a common word that should be preserved
+            # Extract potential word (up to first space or punctuation)
+            word_match = re.match(r'^([A-Za-z]+)', text)
+            if word_match:
+                potential_word = word_match.group(1).lower()
+                # Only remove first letter if it's NOT a common word
+                if potential_word not in preserve_words:
+                    text = rest
+        # Case 3: any letter followed by "http" (e.g., "Ohttps://")
         elif rest[:4].lower() == 'http':
             text = rest
-        # Case 3: any letter followed by "i " or "i'" (e.g., "Ci believe", "Ci'm")
-        elif second_char == 'i' and len(text) > 2 and text[2] in " '":
+        # Case 4: any letter followed by "i " or "i'" (e.g., "Ci believe", "Ci'm")
+        # Include both ASCII apostrophe and Unicode quotes
+        elif second_char == 'i' and len(text) > 2 and text[2] in " '\u2018\u2019":
+            text = rest
+        # Case 5: any letter followed by "I " or "I'" (e.g., "JI was", "OI'll")
+        # Include both ASCII apostrophe and Unicode quotes
+        elif second_char == 'I' and len(text) > 2 and text[2] in " '\u2018\u2019":
             text = rest
 
     return text.strip()
@@ -758,9 +794,13 @@ def analyze_unique_words(messages):
             if len(person2_unique) >= 15:
                 break
 
+    # Use lowercase person names for UI compatibility
+    person1_key = PERSON1.lower()
+    person2_key = PERSON2.lower()
+
     return {
-        'person1': person1_unique,
-        'person2': person2_unique
+        person1_key: person1_unique,
+        person2_key: person2_unique
     }
 
 
@@ -900,6 +940,11 @@ def extract_first_messages(messages, count=12):
 
         # Skip system messages
         if text.startswith('__kIM'):
+            continue
+
+        # Skip messages that look like encoded data (lots of $ or special chars)
+        special_char_count = sum(1 for c in text if c in '$*@#%^&|\\{}<>')
+        if special_char_count > 3 or (len(text) < 50 and special_char_count > 2):
             continue
 
         # Skip quoted messages
