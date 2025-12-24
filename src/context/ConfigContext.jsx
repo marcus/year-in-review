@@ -68,5 +68,3 @@ export const useSectionConfig = (sectionId) => {
   const { sections } = useConfig();
   return sections.config?.[sectionId] || {};
 };
-
-export default ConfigContext;

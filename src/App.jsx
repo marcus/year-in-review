@@ -1,5 +1,6 @@
 import './App.css'
 import { useSectionEnabled } from './context/ConfigContext'
+import ErrorBoundary from './components/ErrorBoundary'
 import Hero from './components/Hero'
 import ByTheNumbers from './components/ByTheNumbers'
 import FirstMessages from './components/FirstMessages'
@@ -15,23 +16,21 @@ import PhotoGallery from './components/PhotoGallery'
 import LookingForward from './components/LookingForward'
 
 function App() {
-  const isEnabled = useSectionEnabled
-
   return (
     <div className="app">
-      {isEnabled('hero') && <Hero />}
-      {isEnabled('by_the_numbers') && <ByTheNumbers />}
-      {isEnabled('first_messages') && <FirstMessages />}
-      {isEnabled('firsts') && <Firsts />}
-      {isEnabled('emoji_section') && <EmojiSection />}
-      {isEnabled('word_cloud') && <WordCloud />}
-      {isEnabled('message_patterns') && <MessagePatterns />}
-      {isEnabled('conversation_insights') && <ConversationInsights />}
-      {isEnabled('voice_and_poetry') && <VoiceAndPoetry />}
-      {isEnabled('shared_music') && <SharedMusic />}
-      {isEnabled('month_timeline') && <MonthTimeline />}
-      {isEnabled('photo_gallery') && <PhotoGallery />}
-      {isEnabled('looking_forward') && <LookingForward />}
+      <ErrorBoundary>{useSectionEnabled('hero') && <Hero />}</ErrorBoundary>
+      <ErrorBoundary>{useSectionEnabled('by_the_numbers') && <ByTheNumbers />}</ErrorBoundary>
+      <ErrorBoundary>{useSectionEnabled('first_messages') && <FirstMessages />}</ErrorBoundary>
+      <ErrorBoundary>{useSectionEnabled('firsts') && <Firsts />}</ErrorBoundary>
+      <ErrorBoundary>{useSectionEnabled('emoji_section') && <EmojiSection />}</ErrorBoundary>
+      <ErrorBoundary>{useSectionEnabled('word_cloud') && <WordCloud />}</ErrorBoundary>
+      <ErrorBoundary>{useSectionEnabled('message_patterns') && <MessagePatterns />}</ErrorBoundary>
+      <ErrorBoundary>{useSectionEnabled('conversation_insights') && <ConversationInsights />}</ErrorBoundary>
+      <ErrorBoundary>{useSectionEnabled('voice_and_poetry') && <VoiceAndPoetry />}</ErrorBoundary>
+      <ErrorBoundary>{useSectionEnabled('shared_music') && <SharedMusic />}</ErrorBoundary>
+      <ErrorBoundary>{useSectionEnabled('month_timeline') && <MonthTimeline />}</ErrorBoundary>
+      <ErrorBoundary>{useSectionEnabled('photo_gallery') && <PhotoGallery />}</ErrorBoundary>
+      <ErrorBoundary>{useSectionEnabled('looking_forward') && <LookingForward />}</ErrorBoundary>
     </div>
   )
 }
