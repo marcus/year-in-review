@@ -115,8 +115,15 @@
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateX(-50%) translateY(4px); }
-  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 }
 
 .timeline-bar-container {
@@ -178,10 +185,15 @@
 }
 
 .subsection-title {
-  font-size: 1.3rem;
-  margin: var(--spacing-md) 0 var(--spacing-xs);
-  color: var(--text-secondary);
+  font-size: 2rem;
+  font-weight: 800;
+  margin: var(--spacing-lg) 0 var(--spacing-xs);
+  background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   text-align: center;
+  letter-spacing: -0.02em;
 }
 
 .scroll-hint {
@@ -225,13 +237,23 @@
   grid-template-rows: repeat(4, auto);
   grid-auto-flow: column;
   grid-auto-columns: 140px;
-  gap: 16px 12px;
-  padding: var(--spacing-md) var(--spacing-lg);
+  gap: 20px 16px;
+  padding: var(--spacing-md) 10vw;
   overflow-x: auto;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: var(--accent-green) transparent;
+  justify-content: start;
+  /* Default for mobile/overflow */
+  min-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .tracks-scroll {
+    justify-content: safe center;
+    padding: var(--spacing-md) var(--spacing-xl);
+  }
 }
 
 .tracks-scroll::-webkit-scrollbar {
@@ -255,16 +277,22 @@
 }
 
 .track-card:hover {
-  transform: scale(1.05);
+  transform: translateY(-4px) scale(1.02);
 }
 
 .track-art {
   position: relative;
   width: 140px;
   height: 140px;
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(135deg, #282828 0%, #121212 100%);
+  transition: box-shadow 0.3s ease;
+}
+
+.track-card:hover .track-art {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 15px rgba(29, 185, 84, 0.3);
 }
 
 .track-art img {
@@ -292,7 +320,7 @@
   width: 48px;
   height: 48px;
   color: white;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 }
 
 .track-info {

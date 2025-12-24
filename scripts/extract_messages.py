@@ -9,6 +9,7 @@ configuration in config.yaml and saves them to a new SQLite database.
 import sqlite3
 import os
 import yaml
+import struct
 from datetime import datetime
 from pathlib import Path
 
@@ -18,6 +19,53 @@ def load_config():
     config_path = os.path.join(os.path.dirname(__file__), '..', 'config.yaml')
     with open(config_path, 'r') as f:
         return yaml.safe_load(f)
+
+
+def decode_attributed_body(data):
+    """
+    Decode NSAttributedString from attributedBody column.
+
+    This is a simplified decoder that extracts just the text content.
+    The attributedBody contains binary plist data with NSAttributedString.
+    """
+    if not data:
+        return None
+
+    try:
+        # Try to find the NSString data in the binary blob
+        # Look for common text patterns after the "NSString" marker
+        data_str = data.decode('utf-8', errors='ignore')
+
+        # Find text between null bytes (common in NSKeyedArchiver)
+        # Skip header/metadata, look for actual message content
+        parts = data_str.split('\x00')
+
+        # Filter out empty parts and metadata keys
+        text_parts = []
+        skip_keys = ['NSAttributedString', 'NSString', 'NSNumber', 'NSMutableString', 'streamtyped']
+
+        for part in parts:
+            # Skip empty, too short, or metadata keys
+            if not part or len(part) < 2:
+                continue
+            if any(key in part for key in skip_keys):
+                continue
+            # Skip parts that are all non-printable
+            if not any(c.isprintable() and c not in '\n\r\t' for c in part):
+                continue
+
+            # Clean up the part
+            cleaned = part.strip()
+            if cleaned and len(cleaned) > 1:
+                text_parts.append(cleaned)
+
+        # Return the longest part (usually the actual message)
+        if text_parts:
+            return max(text_parts, key=len)
+
+        return None
+    except Exception:
+        return None
 
 
 def apple_to_datetime(apple_timestamp):
@@ -44,12 +92,17 @@ def apple_to_datetime(apple_timestamp):
 
 
 def create_target_db(target_path):
-    """Create the target database schema."""
+    """Create the target database schema, clearing any existing data."""
+    # Remove existing database if it exists
+    if os.path.exists(target_path):
+        os.remove(target_path)
+        print(f"Cleared existing database: {target_path}")
+
     conn = sqlite3.connect(target_path)
     cursor = conn.cursor()
 
     cursor.execute("""
-        CREATE TABLE IF NOT EXISTS messages (
+        CREATE TABLE messages (
             id INTEGER PRIMARY KEY,
             timestamp INTEGER,
             date TEXT,
@@ -102,6 +155,7 @@ def extract_messages():
             m.ROWID,
             m.date,
             m.text,
+            m.attributedBody,
             m.is_from_me,
             COUNT(CASE WHEN a.ROWID IS NOT NULL THEN 1 END) as has_attachments
         FROM message m
@@ -118,7 +172,7 @@ def extract_messages():
         messages = source_cursor.fetchall()
 
         inserted_count = 0
-        for msg_id, apple_timestamp, text, is_from_me, has_attachments in messages:
+        for msg_id, apple_timestamp, text, attributed_body, is_from_me, has_attachments in messages:
             # Convert timestamp
             timestamp = apple_to_datetime(apple_timestamp)
             if timestamp is None:
@@ -134,8 +188,12 @@ def extract_messages():
             # Determine sender
             sender = person1_name if is_from_me == 1 else person2_name
 
-            # Extract text
-            message_text = text if text else ""
+            # Extract text - try plain text first, then decode attributedBody
+            message_text = text if text else None
+            if not message_text and attributed_body:
+                message_text = decode_attributed_body(attributed_body)
+            if not message_text:
+                message_text = ""
 
             # Insert into target database
             target_cursor.execute("""

@@ -23,7 +23,7 @@ config = load_config()
 PERSON1 = config['people']['person1']['name']
 PERSON2 = config['people']['person2']['name']
 DB_PATH = config['imessage'].get('output_db', 'messages.db')
-OUTPUT_PATH = 'stats.json'
+OUTPUT_PATH = os.path.join(os.path.dirname(__file__), '..', 'src', 'data', 'stats.json')
 
 # Quote characters to detect (ASCII and Unicode curly quotes)
 QUOTE_CHARS = '"\'""\u201c\u201d\u2018\u2019'
@@ -259,14 +259,16 @@ def analyze_emojis(messages):
     person1_counter = Counter(person1_emojis)
     person2_counter = Counter(person2_emojis)
 
+    # Use lowercase person names for UI compatibility
+    person1_key = PERSON1.lower()
+    person2_key = PERSON2.lower()
+
     return {
-        'person1': {
-            'name': PERSON1,
+        person1_key: {
             'total': len(person1_emojis),
             'top_10': [{'emoji': emoji, 'count': count} for emoji, count in person1_counter.most_common(10)]
         },
-        'person2': {
-            'name': PERSON2,
+        person2_key: {
             'total': len(person2_emojis),
             'top_10': [{'emoji': emoji, 'count': count} for emoji, count in person2_counter.most_common(10)]
         }
@@ -966,10 +968,14 @@ def main():
     person2_count = sum(1 for m in messages if m['sender'] == PERSON2)
     attachments_count = sum(1 for m in messages if m['has_attachments'])
 
+    # Use lowercase person names for UI compatibility
+    person1_key = PERSON1.lower()
+    person2_key = PERSON2.lower()
+
     stats['basic'] = {
         'total_messages': len(messages),
-        'person1_sent': person1_count,
-        'person2_sent': person2_count,
+        f'{person1_key}_sent': person1_count,
+        f'{person2_key}_sent': person2_count,
         'messages_with_attachments': attachments_count,
         'date_range': {
             'start': messages[0]['date'] if messages else None,
@@ -984,7 +990,9 @@ def main():
     print("\n✓ Analysis complete!")
     print(f"\nSummary:")
     print(f"  Total messages: {stats['basic']['total_messages']}")
-    print(f"  Emojis found: {stats['emojis']['person1']['total'] + stats['emojis']['person2']['total']}")
+    # Use the dynamic person keys for emoji totals
+    emoji_total = sum(data['total'] for data in stats['emojis'].values() if isinstance(data, dict) and 'total' in data)
+    print(f"  Emojis found: {emoji_total}")
     print(f"  Spotify links: {stats['spotify']['total']}")
     print(f"  Potential poetry: {stats['poetry']['total_found']}")
     print(f"  Unique words: {stats['words']['unique_words']}")
