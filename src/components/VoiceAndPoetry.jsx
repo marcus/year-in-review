@@ -7,9 +7,9 @@ import './VoiceAndPoetry.css';
 
 const VoiceMemoStats = ({ person1, person2 }) => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.3 });
-  const total = stats.voice_memos.total;
+  const total = stats.voice_memos.total || 0;
   const person1Count = stats.voice_memos.marcus || 0;
-  const person2Count = stats.voice_memos.bonnie || 0;
+  const person2Count = stats.voice_memos.joe || 0;
   const person1Percent = Math.round((person1Count / total) * 100);
   const person2Percent = 100 - person1Percent;
 

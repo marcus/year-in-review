@@ -35,23 +35,26 @@ const MusicTimeline = ({ person1, person2 }) => {
   const [hoveredMonth, setHoveredMonth] = React.useState(null);
 
   const monthlyData = {};
+  const person1Key = person1.name.toLowerCase();
+  const person2Key = person2.name.toLowerCase();
+
   stats.spotify.links.forEach(link => {
     const date = new Date(link.date);
     const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
     const monthLabel = date.toLocaleDateString('en-US', { month: 'short', year: '2-digit' });
     if (!monthlyData[monthKey]) {
-      monthlyData[monthKey] = { label: monthLabel, marcus: 0, bonnie: 0 };
+      monthlyData[monthKey] = { label: monthLabel, [person1Key]: 0, [person2Key]: 0 };
     }
-    if (link.sender === person1.name || link.sender === 'Marcus') {
-      monthlyData[monthKey].marcus++;
+    if (link.sender === person1.name) {
+      monthlyData[monthKey][person1Key]++;
     } else {
-      monthlyData[monthKey].bonnie++;
+      monthlyData[monthKey][person2Key]++;
     }
   });
 
   const sortedKeys = Object.keys(monthlyData).sort();
   const timelineData = sortedKeys.map(key => monthlyData[key]);
-  const maxTotal = Math.max(...timelineData.map(d => d.marcus + d.bonnie));
+  const maxTotal = Math.max(...timelineData.map(d => d[person1Key] + d[person2Key]));
 
   return (
     <motion.div
@@ -72,9 +75,9 @@ const MusicTimeline = ({ person1, person2 }) => {
           >
             {hoveredMonth === idx && (
               <div className="timeline-tooltip">
-                <span className="tooltip-total">{month.marcus + month.bonnie}</span>
+                <span className="tooltip-total">{month[person1Key] + month[person2Key]}</span>
                 <span className="tooltip-breakdown">
-                  <span className="person1" style={{ color: person1.color }}>{month.marcus}</span> + <span className="person2" style={{ color: person2.color }}>{month.bonnie}</span>
+                  <span className="person1" style={{ color: person1.color }}>{month[person1Key]}</span> + <span className="person2" style={{ color: person2.color }}>{month[person2Key]}</span>
                 </span>
               </div>
             )}
@@ -83,14 +86,14 @@ const MusicTimeline = ({ person1, person2 }) => {
                 className="timeline-bar person1"
                 style={{ '--person-color': person1.color }}
                 initial={{ height: 0 }}
-                animate={inView ? { height: `${(month.marcus / maxTotal) * 100}%` } : {}}
+                animate={inView ? { height: `${(month[person1Key] / maxTotal) * 100}%` } : {}}
                 transition={{ duration: 0.6, delay: idx * 0.05 }}
               />
               <motion.div
                 className="timeline-bar person2"
                 style={{ '--person-color': person2.color }}
                 initial={{ height: 0 }}
-                animate={inView ? { height: `${(month.bonnie / maxTotal) * 100}%` } : {}}
+                animate={inView ? { height: `${(month[person2Key] / maxTotal) * 100}%` } : {}}
                 transition={{ duration: 0.6, delay: idx * 0.05 + 0.1 }}
               />
             </div>
