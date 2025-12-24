@@ -18,8 +18,8 @@ chat.db
 *.db
 
 # Real stats and data files - only commit anonymized versions
-stats.json
-images.json
+/stats.json
+/images.json
 src/data/stats.local.json
 src/data/images.local.json
 src/data/real_*.json
