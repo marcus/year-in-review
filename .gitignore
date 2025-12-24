@@ -20,9 +20,9 @@ chat.db
 # Real stats and data files - only commit anonymized versions
 /stats.json
 /images.json
-src/data/*.json
-!src/data/*.example.json
-src/data/*.local.json
+src/data/**/*.json
+!src/data/**/*.example.json
+src/data/**/*.local.json
 # stats.json and images.json in src/data are committed as anonymized templates
 !src/data/months/example*.json
 
@@ -43,9 +43,10 @@ public/images/*
 /temp_data/
 *.local.*
 
-# IDE
+# IDE and Tooling
 .vscode/
 .idea/
+.todos/
 *.swp
 *.swo
 *~
