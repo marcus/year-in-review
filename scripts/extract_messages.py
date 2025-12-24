@@ -9,7 +9,7 @@ configuration in config.yaml and saves them to a new SQLite database.
 import sqlite3
 import os
 import yaml
-import struct
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -23,7 +23,7 @@ def load_config():
 
 def decode_attributed_body(data):
     """
-    Decode NSAttributedString from attributedBody column.
+    Decode typedstream attributedBody format to extract text.
 
     This is a simplified decoder that extracts just the text content.
     The attributedBody contains binary plist data with NSAttributedString.
@@ -32,40 +32,84 @@ def decode_attributed_body(data):
         return None
 
     try:
-        # Try to find the NSString data in the binary blob
-        # Look for common text patterns after the "NSString" marker
-        data_str = data.decode('utf-8', errors='ignore')
+        # typedstream format - decode as UTF-8 and extract text
+        text = data.decode('utf-8', errors='ignore')
 
-        # Find text between null bytes (common in NSKeyedArchiver)
-        # Skip header/metadata, look for actual message content
-        parts = data_str.split('\x00')
+        # Split on null bytes and control chars
+        parts = re.split(r'[\x00-\x1f]+', text)
 
-        # Filter out empty parts and metadata keys
-        text_parts = []
-        skip_keys = ['NSAttributedString', 'NSString', 'NSNumber', 'NSMutableString', 'streamtyped']
-
+        # Find the longest human-readable part (actual message content)
+        best = ""
         for part in parts:
-            # Skip empty, too short, or metadata keys
-            if not part or len(part) < 2:
+            # Skip obvious metadata markers
+            if any(x in part for x in ['streamtyped', 'NSAttributedString', 'NSString',
+                                        'NSObject', 'NSDictionary', 'NSMutable', 'NSNumber',
+                                        'NSValue', 'NSArray', 'WHttpURL']):
                 continue
-            if any(key in part for key in skip_keys):
-                continue
-            # Skip parts that are all non-printable
-            if not any(c.isprintable() and c not in '\n\r\t' for c in part):
-                continue
+            # Check if mostly printable and longer than current best
+            if len(part) > len(best) and len(part) > 2:
+                printable = sum(1 for c in part if c.isprintable())
+                if printable / len(part) > 0.8:
+                    best = part
 
-            # Clean up the part
-            cleaned = part.strip()
-            if cleaned and len(cleaned) > 1:
-                text_parts.append(cleaned)
-
-        # Return the longest part (usually the actual message)
-        if text_parts:
-            return max(text_parts, key=len)
-
+        return best.strip() if best else None
+    except:
         return None
-    except Exception:
-        return None
+
+
+def clean_message(text):
+    """
+    Clean message artifacts from decoded text.
+
+    Removes iMessage encoding artifacts, metadata, and special characters
+    that can appear when decoding attributedBody fields.
+    """
+    if not text:
+        return text
+
+    # Replace object replacement character (marks images)
+    text = text.replace('\ufffc', '[image]')
+
+    # Remove non-printable characters except newlines, tabs
+    text = ''.join(c for c in text if c.isprintable() or c in '\n\r\t')
+
+    # Remove leading format codes
+    text = re.sub(r'^[\+\*\!\.\,\;\#\%\`\~\^\&\@\$\s]+', '', text)
+
+    # Remove trailing NSDictionary artifacts
+    text = re.sub(r'\s*NSDictionary\s*$', '', text)
+    text = re.sub(r'\s*NSMutable[A-Za-z]+\s*$', '', text)
+
+    # Remove trailing iMessage metadata (e.g., &__kIMBaseWritingDirection...)
+    text = re.sub(r'\s*&?__kIM[^\s]*.*$', '', text)
+
+    # Remove trailing iMessage metadata
+    text = re.sub(r'[ij]I[^\s]*$', '', text)
+
+    # Remove leading digit artifact
+    text = re.sub(r'^[0-9](?=[a-zA-Z])', '', text)
+
+    # Remove leading single-letter artifacts from iMessage encoding
+    # Patterns detected:
+    # - lowercase + uppercase: "dOMG" -> "OMG"
+    # - any letter + "http": "Ohttps://" -> "https://"
+    # - any letter + "i " or "i'": "Ci believe" -> "i believe"
+    # BUT NOT: uppercase + uppercase: "OMG" stays "OMG"
+    if len(text) > 2 and text[0].isalpha():
+        second_char = text[1]
+        rest = text[1:]
+
+        # Case 1: lowercase followed by uppercase (e.g., "dOMG")
+        if text[0].islower() and second_char.isupper():
+            text = rest
+        # Case 2: any letter followed by "http" (e.g., "Ohttps://")
+        elif rest[:4].lower() == 'http':
+            text = rest
+        # Case 3: any letter followed by "i " or "i'" (e.g., "Ci believe", "Ci'm")
+        elif second_char == 'i' and len(text) > 2 and text[2] in " '":
+            text = rest
+
+    return text.strip()
 
 
 def apple_to_datetime(apple_timestamp):
@@ -192,6 +236,11 @@ def extract_messages():
             message_text = text if text else None
             if not message_text and attributed_body:
                 message_text = decode_attributed_body(attributed_body)
+
+            # Clean the message text to remove iMessage artifacts
+            if message_text:
+                message_text = clean_message(message_text)
+
             if not message_text:
                 message_text = ""
 
@@ -202,6 +251,10 @@ def extract_messages():
             """, (int(timestamp * 1000), date_str, sender, message_text, 1 if has_attachments else 0))
 
             inserted_count += 1
+
+            # Progress reporting
+            if inserted_count % 1000 == 0:
+                print(f"  Processed {inserted_count} messages...")
 
         target_conn.commit()
         source_conn.close()
