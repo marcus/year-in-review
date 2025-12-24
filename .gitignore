@@ -1,0 +1,21 @@
+# Node.js
+node_modules/
+dist/
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# macOS
+.DS_Store
+
+# Project-specific
+messages.db
+src/data/*.json
+!src/data/*example*.json
+src/data/months/*.json
+public/images/*
+!public/images/.gitkeep
+config.yaml
