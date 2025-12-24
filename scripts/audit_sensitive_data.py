@@ -24,10 +24,11 @@ SAFE_GENERIC_NAMES = ['jane', 'john']
 
 # Files/directories to check
 CHECK_PATHS = [
-    'src/data/stats.json',
-    'config.yaml',
+    'stats.example.json',
+    'images.example.json',
+    'src/data/config.json',
     'src/components/',
-    'scripts/analyze_messages.py',
+    'scripts/',
 ]
 
 # Files to skip
@@ -110,11 +111,9 @@ def check_stats_json():
                     if len(value) > 100 or value.count(' ') > 15:
                         # Check if it's not an example
                         if 'example' not in value.lower() and 'test' not in value.lower():
-                            problems.append({
                                 'field': new_path,
-                                'content': value[:50] + '...',
+                                'content': value[:100] + '...',
                                 'length': len(value)
-                            })
                 problems.extend(check_text(value, new_path))
         elif isinstance(obj, list):
             for item in obj:

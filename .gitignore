@@ -18,9 +18,12 @@ chat.db
 *.db
 
 # Real stats and data files - only commit anonymized versions
+stats.json
+images.json
 src/data/stats.json
 src/data/stats.*.json
 src/data/real_*.json
+src/data/images.json
 src/data/months/*.json
 !src/data/months/example*.json
 

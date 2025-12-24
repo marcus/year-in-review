@@ -1,0 +1,21 @@
+{
+    "total": 2,
+    "copied": 2,
+    "failed": 0,
+    "images": [
+        {
+            "filename": "example_1.jpg",
+            "original_path": "/Users/example/Library/Messages/Attachments/xx/IMG_0001.JPG",
+            "date": "2025-01-01 12:00:00",
+            "sender": "John",
+            "size": 102400
+        },
+        {
+            "filename": "example_2.jpg",
+            "original_path": "/Users/example/Library/Messages/Attachments/yy/IMG_0002.JPG",
+            "date": "2025-01-02 13:00:00",
+            "sender": "Jane",
+            "size": 204800
+        }
+    ]
+}

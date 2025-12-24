@@ -1,0 +1,62 @@
+{
+    "first_messages": [
+        {
+            "sender": "John",
+            "text": "Happy New Year!",
+            "date": "2025-01-01",
+            "spotify_url": null
+        },
+        {
+            "sender": "Jane",
+            "text": "Happy New Year to you too!",
+            "date": "2025-01-01",
+            "spotify_url": null
+        }
+    ],
+    "emojis": {
+        "person1": {
+            "name": "John",
+            "total": 100,
+            "top_10": [
+                {
+                    "emoji": "❤️",
+                    "count": 20
+                },
+                {
+                    "emoji": "😊",
+                    "count": 15
+                }
+            ]
+        },
+        "person2": {
+            "name": "Jane",
+            "total": 120,
+            "top_10": [
+                {
+                    "emoji": "😆",
+                    "count": 25
+                },
+                {
+                    "emoji": "🥰",
+                    "count": 18
+                }
+            ]
+        }
+    },
+    "spotify": {
+        "total": 10,
+        "person1_shared": 4,
+        "person2_shared": 6,
+        "links": [
+            {
+                "url": "https://open.spotify.com/track/478dTe4XdzudFDoZJkgOOC",
+                "date": "2025-01-05",
+                "sender": "John"
+            }
+        ]
+    },
+    "timeline": {
+        "2025-1": 50,
+        "2025-2": 45
+    }
+}
