@@ -20,11 +20,11 @@ chat.db
 # Real stats and data files - only commit anonymized versions
 stats.json
 images.json
-src/data/stats.json
-src/data/stats.*.json
+src/data/stats.local.json
+src/data/images.local.json
 src/data/real_*.json
-src/data/images.json
 src/data/months/*.json
+# stats.json and images.json in src/data are committed as anonymized templates
 !src/data/months/example*.json
 
 # Configuration with real names - should use config.local.yaml instead
