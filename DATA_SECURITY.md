@@ -11,10 +11,11 @@ The Year in Review project processes real iMessage conversation data, but commit
 ### Files That Should NEVER Be Committed
 
 ```
-messages.db                 # Extracted iMessage messages
-chat.db                     # Original iMessage database
+/stats.json                 # Generated from real messages (root)
+/images.json                # Generated from real images (root)
 config.yaml                 # Contains real names and chat_id
-src/data/stats.json        # Generated from real messages (temporarily committed for testing)
+src/data/stats.local.json   # Real message statistics
+src/data/images.local.json  # Real image metadata
 public/images/*            # Photos that may show real people
 ```
 
@@ -23,6 +24,8 @@ These files are protected in `.gitignore`.
 ### Files That Are Safe to Commit
 
 ```
+src/data/stats.json        # Anonymized template
+src/data/images.json       # Anonymized template
 src/data/config.json       # Example config structure (no real data)
 src/components/            # Component code
 scripts/                   # Processing scripts
