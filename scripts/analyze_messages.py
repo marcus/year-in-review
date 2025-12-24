@@ -382,12 +382,16 @@ def analyze_word_frequency(messages):
 
     word_counter = Counter(all_words)
 
+    # Use lowercase person names for UI compatibility
+    person1_key = PERSON1.lower()
+    person2_key = PERSON2.lower()
+
     return {
         'total_words': len(all_words),
         'unique_words': len(word_counter),
-        'top_50': [{'word': word, 'count': count} for word, count in word_counter.most_common(50)],
-        'person1_top_30': [{'word': word, 'count': count} for word, count in person1_words.most_common(30)],
-        'person2_top_30': [{'word': word, 'count': count} for word, count in person2_words.most_common(30)]
+        'top_20': [{'word': word, 'count': count} for word, count in word_counter.most_common(20)],
+        f'{person1_key}_top_30': [{'word': word, 'count': count} for word, count in person1_words.most_common(30)],
+        f'{person2_key}_top_30': [{'word': word, 'count': count} for word, count in person2_words.most_common(30)]
     }
 
 def detect_poetry(messages):
