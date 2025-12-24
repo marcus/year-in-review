@@ -4,10 +4,21 @@ Create a beautiful, animated retrospective of your relationship from iMessage co
 
 A Spotify Wrapped-style website celebrating your relationship with message statistics, emoji patterns, shared Spotify songs, photo galleries, curated moments, and month-by-month timelines.
 
+## Screenshots
+
+### Hero Section
+![Hero Section](public/screenshots/hero.png)
+
+### Messaging Rhythm
+![Messaging Rhythm](public/screenshots/messaging-rhythm.png)
+
+### Conversation Insights
+![Conversation Insights](public/screenshots/conversation-insights.png)
+
 ## Prerequisites
 
 - **macOS** (required for iMessage access)
-- **Full Disk Access** permission for Terminal
+- **Full Disk Access** permission for Terminal (Technical requirement to read the local iMessage database)
 - **Node.js 18+**
 - **Python 3.9+**
 - **Spotify Developer account** (optional, for song metadata)
@@ -17,6 +28,9 @@ A Spotify Wrapped-style website celebrating your relationship with message stati
 ### 1. Grant Full Disk Access
 
 System Preferences → Security & Privacy → Privacy → Full Disk Access → Add Terminal
+
+> [!NOTE]
+> **Why is this needed?** macOS protects your iMessage database (`~/Library/Messages/chat.db`) with strict sandbox permissions. Full Disk Access is required for the Python scripts to read this local file. **No data is ever sent to a server;** everything is processed locally on your machine.
 
 ### 2. Run Setup Wizard
 
