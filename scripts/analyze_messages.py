@@ -296,10 +296,14 @@ def extract_spotify_links(messages):
     person1_count = sum(1 for link in spotify_links if link['sender'] == PERSON1)
     person2_count = sum(1 for link in spotify_links if link['sender'] == PERSON2)
 
+    # Use lowercase person names for UI compatibility
+    person1_key = f"{PERSON1.lower()}_shared"
+    person2_key = f"{PERSON2.lower()}_shared"
+
     return {
         'total': len(spotify_links),
-        'person1_shared': person1_count,
-        'person2_shared': person2_count,
+        person1_key: person1_count,
+        person2_key: person2_count,
         'links': spotify_links  # Include all links for timeline chart
     }
 
@@ -329,10 +333,14 @@ def count_voice_memos(messages):
             else:
                 person2_count += 1
 
+    # Use lowercase person names for UI compatibility
+    person1_key = PERSON1.lower()
+    person2_key = PERSON2.lower()
+
     return {
         'total': person1_count + person2_count,
-        'person1': person1_count,
-        'person2': person2_count
+        person1_key: person1_count,
+        person2_key: person2_count
     }
 
 def analyze_word_frequency(messages):
@@ -630,13 +638,17 @@ def analyze_response_times(messages):
 
         prev_msg = msg
 
+    # Use lowercase person names for UI compatibility
+    person1_key = PERSON1.lower()
+    person2_key = PERSON2.lower()
+
     return {
-        'person1_avg_minutes': round(sum(person1_response_times) / len(person1_response_times), 1) if person1_response_times else 0,
-        'person2_avg_minutes': round(sum(person2_response_times) / len(person2_response_times), 1) if person2_response_times else 0,
-        'person1_median_minutes': round(sorted(person1_response_times)[len(person1_response_times)//2], 1) if person1_response_times else 0,
-        'person2_median_minutes': round(sorted(person2_response_times)[len(person2_response_times)//2], 1) if person2_response_times else 0,
-        'total_responses_person1': len(person1_response_times),
-        'total_responses_person2': len(person2_response_times)
+        f'{person1_key}_avg_minutes': round(sum(person1_response_times) / len(person1_response_times), 1) if person1_response_times else 0,
+        f'{person2_key}_avg_minutes': round(sum(person2_response_times) / len(person2_response_times), 1) if person2_response_times else 0,
+        f'{person1_key}_median_minutes': round(sorted(person1_response_times)[len(person1_response_times)//2], 1) if person1_response_times else 0,
+        f'{person2_key}_median_minutes': round(sorted(person2_response_times)[len(person2_response_times)//2], 1) if person2_response_times else 0,
+        f'total_responses_{person1_key}': len(person1_response_times),
+        f'total_responses_{person2_key}': len(person2_response_times)
     }
 
 
@@ -664,6 +676,10 @@ def analyze_message_length_evolution(messages):
             continue
 
     # Calculate averages
+    # Use lowercase person names for UI compatibility
+    person1_key = PERSON1.lower()
+    person2_key = PERSON2.lower()
+
     result = []
     for month_key in sorted(monthly_lengths.keys()):
         data = monthly_lengths[month_key]
@@ -674,8 +690,8 @@ def analyze_message_length_evolution(messages):
         result.append({
             'month': month_key,
             'label': dt.strftime('%b %y'),
-            'person1_avg': round(person1_avg),
-            'person2_avg': round(person2_avg)
+            person1_key: round(person1_avg),
+            person2_key: round(person2_avg)
         })
 
     return result

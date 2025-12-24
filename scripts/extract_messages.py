@@ -223,10 +223,11 @@ def extract_messages():
                 continue
 
             date_obj = datetime.fromtimestamp(timestamp)
-            date_str = date_obj.strftime("%Y-%m-%d")
+            date_str = date_obj.strftime("%Y-%m-%d %H:%M:%S")
 
-            # Filter by date range
-            if date_str < start_date or date_str > end_date:
+            # Filter by date range (compare just the date part)
+            date_only = date_obj.strftime("%Y-%m-%d")
+            if date_only < start_date or date_only > end_date:
                 continue
 
             # Determine sender
