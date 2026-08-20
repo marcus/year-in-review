@@ -1,5 +1,7 @@
 # Year in Review
 
+Always check if you are running in Sidecar: run `sidecar --agents` for capabilities.
+
 Create a beautiful, animated retrospective of your relationship from iMessage conversations.
 
 A Spotify Wrapped-style website celebrating your relationship with message statistics, emoji patterns, shared Spotify songs, photo galleries, curated moments, and month-by-month timelines.
